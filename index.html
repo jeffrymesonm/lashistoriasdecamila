@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las historias de Camila</title>
+<meta name="description" content="Camila tiene 30 días para cambiar antes de la boda de su mejor amiga. Lee la historieta, mira los episodios y juega su glow-up.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Las historias de Camila">
+<meta property="og:description" content="Mi mejor amiga se casa en 30 días… y va la que me hacía la vida imposible en la escuela. Tú eliges mi siguiente cambio.">
+<meta property="og:image" content="portada/img/camila-hoy.jpg">
+<meta property="og:site_name" content="Las historias de Camila">
+<meta property="og:locale" content="es_LA">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#b39be3">
+<link rel="icon" href="juego/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="portada/img/icono-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portada/estilos.css">
+</head>
+<body>
+<a class="saltar" href="#historieta">Saltar al contenido</a>
+
+<header class="barra">
+  <a class="logo" href="#inicio" aria-label="Las historias de Camila, inicio">
+    <span class="logo-chico">las historias de</span>
+    <span class="logo-grande">Camila</span>
+  </a>
+  <nav class="menu" aria-label="Secciones">
+    <a href="#historieta">Historieta</a>
+    <a href="#episodios">Episodios</a>
+    <a href="#juego">Juego</a>
+    <a href="#redes">Redes</a>
+  </nav>
+  <a class="apoyar" href="#apoyo">Apoyar</a>
+</header>
+
+<main>
+  <section class="portada" id="inicio" aria-labelledby="titulo">
+    <div class="fotos" aria-hidden="true">
+      <figure class="polaroid antes">
+        <span class="cinta"></span>
+        <img src="portada/img/camila-dia0.jpg" alt="" width="640" height="640">
+        <figcaption>Día 0</figcaption>
+      </figure>
+      <figure class="polaroid ahora">
+        <span class="cinta"></span>
+        <img src="portada/img/camila-hoy.jpg" alt="" width="640" height="640">
+        <figcaption id="pieAhora">Hoy</figcaption>
+      </figure>
+    </div>
+
+    <div class="portada-texto">
+      <h1 id="titulo">Faltan 30 días para la boda.</h1>
+      <p class="premisa">Mi mejor amiga se casa y va la que me hacía la vida imposible en la escuela. Ustedes eligen mi siguiente cambio.</p>
+      <div class="marcador" id="marcador" role="group" aria-label="Cómo va Camila">
+        <div class="marcador-dias"><span class="reloj" aria-hidden="true"></span><span>Boda en <b id="diasFaltan">30</b> días</span></div>
+        <div class="marcador-glow">
+          <span>Glow-up</span>
+          <span class="barra-glow" aria-hidden="true"><span id="barraGlow"></span></span>
+          <b id="numGlow">0 %</b>
+        </div>
+      </div>
+      <div class="acciones">
+        <a class="boton boton-rosa" href="capitulos/leer.html">Leer la historieta</a>
+        <a class="boton" href="#episodios">Ver los episodios</a>
+      </div>
+      <p class="seguir" id="seguir" hidden></p>
+    </div>
+  </section>
+
+  <section class="panel" id="historieta" aria-labelledby="t-historieta">
+    <div class="panel-cabeza">
+      <h2 id="t-historieta">La historieta</h2>
+      <p id="resumenCaps">Cada capítulo es un día de la cuenta regresiva, para leer página por página.</p>
+    </div>
+    <ol class="capitulos" id="listaCaps"></ol>
+  </section>
+
+  <section class="panel" id="episodios" aria-labelledby="t-episodios">
+    <div class="panel-cabeza">
+      <h2 id="t-episodios">Los episodios, día por día</h2>
+      <p>Elige un día para ver su episodio y sus escenas extra.</p>
+    </div>
+    <div class="calendario" id="calendario" role="group" aria-label="Días de la cuenta regresiva"></div>
+    <div class="dia-elegido" id="diaElegido" aria-live="polite"></div>
+  </section>
+
+  <section class="panel panel-juego" id="juego" aria-labelledby="t-juego">
+    <img class="juego-foto" src="portada/img/juego.jpg" alt="Camila en su cuarto, lista para cambiarle el look" width="362" height="470" loading="lazy">
+    <div class="juego-texto">
+      <h2 id="t-juego">Glow-up de Camila</h2>
+      <p>Cámbiale el pelo, la ropa, los lentes y las uñas a Camila y a sus amigos. ¿Glow-up o glow-down? Tú decides, y al final te llevas tu foto.</p>
+      <a class="boton boton-menta" href="juego/index.html">Jugar ahora</a>
+    </div>
+  </section>
+
+  <section class="panel" id="redes" aria-labelledby="t-redes">
+    <div class="panel-cabeza">
+      <h2 id="t-redes">Síguela en sus redes</h2>
+      <p>Los episodios nuevos salen primero allá, y en los comentarios se vota lo que pasa después.</p>
+    </div>
+    <ul class="redes" id="listaRedes"></ul>
+  </section>
+
+  <section class="panel panel-apoyo" id="apoyo" aria-labelledby="t-apoyo">
+    <img class="apoyo-foto" src="portada/img/camila-fideos.jpg" alt="Camila sorbiendo fideos instantáneos con los ojos cerrados" width="640" height="640" loading="lazy">
+    <div class="apoyo-texto">
+      <h2 id="t-apoyo">Invítale unos fideos a Camila</h2>
+      <p>Leer, ver los episodios y jugar es gratis. Si la serie te gusta, puedes dejarnos una propina en Ko-fi, una sola vez o cada mes. Nos ayuda a hacer más capítulos y episodios.</p>
+      <a class="boton boton-rosa" href="https://ko-fi.com/lashistoriasdecamila" target="_blank" rel="noopener">Apoyar en Ko-fi<span class="visualmente-oculto"> (se abre en otra pestaña)</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <nav aria-label="Información de la página">
+    <ul class="pie-enlaces">
+      <li><a href="sobre.html">Sobre la serie</a></li>
+      <li><a href="sobre.html#contacto">Contacto</a></li>
+      <li><a href="privacidad.html">Privacidad</a></li>
+      <li><a href="terminos.html">Términos de uso</a></li>
+    </ul>
+  </nav>
+  <p>Las historias de Camila. Historias, dibujos y videos originales.</p>
+  <small>© 2026 Las historias de Camila. Todos los derechos reservados.</small>
+</footer>
+
+<dialog class="reproductor" id="reproductor" aria-labelledby="tituloVideo">
+  <div class="reproductor-cabeza">
+    <p id="tituloVideo"></p>
+    <button class="cerrar" id="cerrarVideo" type="button" aria-label="Cerrar el video">×</button>
+  </div>
+  <div class="reproductor-marco" id="marcoVideo"></div>
+</dialog>
+
+<noscript><p class="sin-js">Para ver los capítulos y los episodios, activa JavaScript.</p></noscript>
+<script src="contenido.js"></script>
+<script src="portada/portada.js"></script>
+</body>
+</html>

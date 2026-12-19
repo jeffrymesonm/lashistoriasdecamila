@@ -1,0 +1,43 @@
+LINKS DE INSTAGRAM DE CADA VIDEO
+
+Pega el link de cada reel al final de su línea (en Instagram: el reel → Compartir → Copiar enlace).
+No borres lo que va antes del link. Las que dejes vacías siguen mandando al perfil.
+Si un video está en YouTube, también puedes pegar el link de YouTube: se verá dentro de la página.
+Cuando termines, avísame (o corre: node portada/poner-links.mjs).
+
+ex01 | Día 0 | Escena extra | El columpio | 
+ex02 | Día 1 | Escena extra | La crema perdida | 
+ex03 | Día 2 | Escena extra | Contestar el visto | 
+ex04 | Día 3 | Escena extra | El moño robado | 
+ex05 | Día 4 | Escena extra | La pantufla perdida | 
+ex06 | Día 5 | Escena extra | Todo en HD | 
+ex07 | Día 6 | Escena extra | Mientras tanto, en los fideos | 
+ex08 | Día 6 | Escena extra | El ensayo | 
+ex09 | Día 7 | Escena extra | Mientras tanto, Mateo | 
+ex10 | Día 8 | Escena extra | Mientras tanto, Valeria | 
+ex11 | Día 8 | Escena extra | Mientras tanto, Mateo | 
+ex12 | Día 9 | Escena extra | Mientras tanto, el señor de los fideos | 
+ex13 | Día 11 | Escena extra | Mientras tanto, la jefa | 
+ex14 | Día 11 | Escena extra | Mientras tanto, Valeria | 
+ex15 | Día 12 | Escena extra | ¿Y si me dice que no? | 
+ex16 | Día 13 | Escena extra | Mientras tanto, Mateo | 
+ex17 | Día 13 | Escena extra | El pajarito cupido | 
+ep15 | Día 15 | Episodio | Le pedí matrimonio por accidente | 
+ex18 | Día 15 | Escena extra | La vecina nueva | 
+ex19 | Día 15 | Escena extra | La primera amiga en la ciudad | 
+ep16 | Día 16 | Episodio | El chat equivocado | 
+ep17 | Día 17 | Episodio | Yo maquillo a todas | 
+ex20 | Día 17 | Escena extra | La otra versión | 
+ep18 | Día 18 | Episodio | Igualita a Valeria | 
+ex21 | Día 18 | Escena extra | Mientras tanto, Daniela | 
+ex22 | Día 18 | Escena extra | Mientras tanto, Mateo | 
+ep19 | Día 19 | Episodio | ¿Te conozco? | 
+ep20 | Día 20 | Episodio | Cero pisotones | 
+ep21 | Día 21 | Episodio | Fideo, el espía | 
+ex23 | Día 21 | Escena extra | Mientras tanto, Valeria | 
+ex24 | Día 21 | Escena extra | Mientras tanto, Daniela | 
+ep22a | Día 22 | Episodio | Te mentí (parte 1) | 
+ep22b | Día 22 | Episodio | Lo que Camila nunca vio (parte 2) | 
+ex25 | Día 22 | Escena extra | Mientras tanto, Daniela: la casa azul | 
+ep23 | Día 23 | Episodio | La foto de novios | 
+ep24 | Día 24 | Episodio | ¿Quieres ser mi dama de honor? | 

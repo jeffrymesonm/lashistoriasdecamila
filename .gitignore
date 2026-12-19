@@ -1,0 +1,25 @@
+# Este repo guarda solo lo que hace falta para la página.
+# Los originales de los dibujos (capas, cuadros, guiones) pesan varios GB y se quedan en la computadora.
+
+node_modules/
+/sitio/
+/docs/
+/.playwright-mcp/
+/.superpowers/
+/juego/capturas/
+
+# De capitulos/: el lector, la herramienta que lo arma y las páginas terminadas en .jpg
+/capitulos/*
+!/capitulos/leer.html
+!/capitulos/herramientas/
+/capitulos/herramientas/*
+!/capitulos/herramientas/armar-lector.mjs
+!/capitulos/herramientas/lector-plantilla.html
+!/capitulos/camila-cap*/
+/capitulos/camila-cap*/*
+!/capitulos/camila-cap*/paginas/
+/capitulos/camila-cap*/paginas/*
+!/capitulos/camila-cap*/paginas/*.jpg
+
+# Sin publicar todavía: quita esta línea cuando el capítulo 20 esté terminado
+/capitulos/camila-cap20/

@@ -1,0 +1,13 @@
+{
+  "name": "glowup-de-camila",
+  "private": true,
+  "description": "Juego de vestidor de Camila (HTML, CSS y JS simples). Las dependencias son solo para pruebas.",
+  "scripts": {
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "test:navegador": "node tests/navegador.mjs",
+    "capturar": "node tests/capturar.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^23.11.1"
+  }
+}

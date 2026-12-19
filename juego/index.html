@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glow-up de Camila</title>
+<meta name="description" content="Hazle el glow-up (o el glow-down) a Camila y a los personajes de su serie. Juego gratis de lashistoriasdecamila.">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../portada/img/icono-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Glow-up de Camila · lashistoriasdecamila">
+<meta property="og:description" content="Cámbiale el look a Camila y a sus amigos (y a Valeria). ¿Glow-up o glow-down?">
+<meta property="og:image" content="../portada/img/juego.jpg">
+<meta property="og:site_name" content="Las historias de Camila">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<main id="app">
+
+  <section id="pantalla-inicio" class="pantalla">
+    <h1 class="titulo">Glow-up<br>de Camila</h1>
+    <p class="subtitulo">¡Ayúdala a brillar!</p>
+    <div id="camila-inicio" class="escena-inicio" aria-hidden="true"></div>
+    <button id="boton-jugar" class="boton boton-grande" type="button">¡Jugar!</button>
+    <p class="enlaces-pie"><a href="../index.html">Inicio</a> · <a href="../privacidad.html">Privacidad</a> · <a href="../terminos.html">Términos</a></p>
+  </section>
+
+  <section id="pantalla-seleccion" class="pantalla" hidden>
+    <h2 class="titulo-final">¿A quién le toca hoy?</h2>
+    <div id="tarjetas" class="tarjetas"></div>
+    <p id="mensaje-seleccion" class="mensaje" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="pantalla-juego" class="pantalla" hidden>
+    <header class="glow">
+      <span id="rotulo-glow" class="glow-rotulo">GLOW-UP</span>
+      <div id="barra-glow" role="progressbar" aria-label="Glow-up o glow-down" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Glow-up 0 %" data-lado="arriba">
+        <div id="relleno-glow"></div>
+      </div>
+      <span id="texto-glow">0%</span>
+    </header>
+    <div class="escenario-caja">
+      <div id="escenario"></div>
+      <div class="barra-acciones">
+        <button id="boton-cambiar" class="boton boton-chico boton-claro" type="button" aria-label="Cambiar personaje">Personajes</button>
+        <button id="boton-reiniciar" class="boton boton-chico boton-claro" type="button" aria-label="Empezar de nuevo">De nuevo</button>
+      </div>
+    </div>
+    <div class="panel">
+      <nav id="pestanas" aria-label="Categorías"></nav>
+      <div id="piezas"></div>
+      <div id="colores" aria-label="Colores"></div>
+    </div>
+    <button id="boton-listo" class="boton" type="button">¡Listo!</button>
+  </section>
+
+  <section id="pantalla-final" class="pantalla" hidden>
+    <p id="nombre-final" class="nombre-final">Camila</p>
+    <h2 id="titulo-final" class="titulo-final">¡Tal cual!</h2>
+    <div id="camila-final" class="escena-inicio" aria-hidden="true"></div>
+    <img id="vista-previa" class="vista-previa" alt="Tu look, listo para guardar y compartir" hidden>
+    <p id="mensaje-final" class="mensaje" role="status" aria-live="polite"></p>
+    <div class="acciones">
+      <button id="boton-compartir" class="boton" type="button">Compartir en redes</button>
+      <button id="boton-descargar" class="boton boton-mango" type="button">Descargar imagen</button>
+      <p id="redes" class="redes">Comparte el juego:
+        <a data-red="whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a data-red="facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+        <a data-red="x" href="#" target="_blank" rel="noopener">X</a>
+      </p>
+      <a id="enlace-historia" class="boton boton-cielo" href="#">Leer su historia</a>
+      <a id="enlace-instagram" class="boton boton-uva" href="#" target="_blank" rel="noopener">Instagram</a>
+      <button id="boton-volver" class="boton boton-claro" type="button">Volver al vestidor</button>
+      <button id="boton-otro" class="boton boton-claro" type="button">Otro personaje</button>
+    </div>
+  </section>
+
+</main>
+<div id="dialogo-desbloqueo" class="capa" role="dialog" aria-modal="true" aria-labelledby="titulo-desbloqueo" hidden>
+  <div class="capa-caja">
+    <h3 id="titulo-desbloqueo">Pieza especial ✨</h3>
+    <p id="texto-desbloqueo">Desbloquéala para usarla en tu look.</p>
+    <p id="mensaje-desbloqueo" class="mensaje" role="status"></p>
+    <button id="boton-desbloquear" class="boton" type="button">Desbloquear</button>
+    <button id="boton-cancelar-desbloqueo" class="boton boton-claro" type="button">Ahora no</button>
+  </div>
+</div>
+<div id="dialogo-reiniciar" class="capa" role="dialog" aria-modal="true" aria-labelledby="titulo-reinicio" hidden>
+  <div class="capa-caja">
+    <h3 id="titulo-reinicio">¿Empezar de nuevo?</h3>
+    <p>Vuelve a su look de la serie. Lo que desbloqueaste se queda.</p>
+    <button id="boton-confirmar-reinicio" class="boton" type="button">Sí, empezar de nuevo</button>
+    <button id="boton-cancelar-reinicio" class="boton boton-claro" type="button">No</button>
+  </div>
+</div>
+<script src="config.js"></script>
+<script src="colores.js"></script>
+<script src="piezas/geometria.js"></script>
+<script src="piezas/base.js"></script>
+<script src="piezas/antes.js"></script>
+<script src="piezas/pelo.js"></script>
+<script src="piezas/ropa.js"></script>
+<script src="piezas/unas-lentes-ojos.js"></script>
+<script src="piezas/extras.js"></script>
+<script src="piezas/caras.js"></script>
+<script src="piezas/desastre.js"></script>
+<script src="piezas/glow-down.js"></script>
+<script src="piezas/vestuario.js"></script>
+<script src="catalogo.js"></script>
+<script src="estado.js"></script>
+<script src="camila.js"></script>
+<script src="compartir.js"></script>
+<script src="anuncios.js"></script>
+<script src="guardado.js"></script>
+<script src="personajes.js"></script>
+<script src="seleccion.js"></script>
+<script src="retratos.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>
