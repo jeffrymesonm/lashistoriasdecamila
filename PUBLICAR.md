@@ -1,7 +1,7 @@
 # Cómo publicar lashistoriasdecamila
 
 La carpeta del proyecto pesa unos 8 GB porque guarda todo el trabajo (capas, cuadros, herramientas, pruebas).
-La página publicada solo necesita unos 135 MB. **Sube solo la carpeta `sitio/`, nunca la del proyecto.**
+La página publicada solo necesita unos 135 MB: el repo lleva solo eso (lo decide `.gitignore`) y los originales se quedan en la computadora.
 
 ## Cada vez que cambies algo
 
