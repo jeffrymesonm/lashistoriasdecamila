@@ -266,13 +266,32 @@ img { display: block; max-width: 100%; height: auto; }
 .red-instagram { background: var(--rosa); }
 .red-youtube { background: #ff4b4b; }
 .red-tiktok { background: var(--tinta); color: var(--papel); }
+.red-kofi { background: var(--fideo); }
+
+/* ---------- /links: la página para la bio ---------- */
+.links {
+  width: min(440px, 100% - 40px); min-height: 100vh; min-height: 100svh; margin: 0 auto; padding: 32px 0 40px;
+  display: grid; align-content: center; justify-items: center; gap: 18px;
+}
+.links-foto { width: 148px; border: 4px solid var(--tinta); border-radius: 50%; box-shadow: 5px 5px 0 var(--tinta); }
+.links .logo { font-family: var(--texto); align-items: center; }
+.links .logo-chico { font-size: 1.05rem; }
+.links .logo-grande { font-size: 3.4rem; -webkit-text-stroke-width: 8px; }
+.links .redes { width: 100%; flex-direction: column; margin-top: 6px; }
+.links-pagina { margin-top: 8px; font-weight: 900; text-align: center; }
 
 /* ---------- Apoyo (Ko-fi) ---------- */
-.panel-apoyo { background: var(--fideo); display: grid; grid-template-columns: 1fr auto; gap: clamp(24px, 5vw, 64px); align-items: center; }
-.apoyo-foto { order: 1; width: min(300px, 70vw); border: 3px solid var(--tinta); border-radius: 18px; box-shadow: 8px 8px 0 var(--tinta); rotate: 3deg; }
+.panel-apoyo { background: var(--fideo); display: grid; grid-template-columns: 1fr minmax(0, 420px); gap: clamp(24px, 5vw, 64px); align-items: center; }
+.apoyo-foto { margin-top: 14px; width: min(300px, 70vw); border: 3px solid var(--tinta); border-radius: 18px; box-shadow: 8px 8px 0 var(--tinta); rotate: -3deg; }
 .apoyo-texto { display: grid; gap: 18px; justify-items: start; }
 .apoyo-texto h2 { font-size: clamp(2rem, 3.8vw, 3.1rem); }
 .apoyo-texto p { max-width: 46ch; font-size: 1.12rem; }
+.apoyo-kofi { display: grid; gap: 14px; width: 100%; text-align: center; font-weight: 700; }
+.apoyo-kofi iframe {
+  display: block; width: 100%; height: 712px; padding: 4px; background: #f9f9f9;
+  border: 3px solid var(--tinta); border-radius: 18px; box-shadow: 6px 6px 0 var(--tinta);
+}
+.apoyo-kofi a { font-weight: 900; }
 
 /* ---------- Pie ---------- */
 .pie { text-align: center; padding: 8px 16px 48px; font-weight: 700; display: grid; gap: 12px; justify-items: center; }
@@ -332,8 +351,7 @@ img { display: block; max-width: 100%; height: auto; }
   .portada h1 { max-width: none; }
   .panel-juego { grid-template-columns: 1fr; justify-items: center; }
   .juego-texto { justify-items: center; text-align: center; }
-  .panel-apoyo { grid-template-columns: 1fr; justify-items: center; }
-  .apoyo-foto { order: 0; }
+  .panel-apoyo { grid-template-columns: minmax(0, 460px); justify-content: center; }
   .apoyo-texto { justify-items: center; text-align: center; }
 }
 @media (max-width: 560px) {

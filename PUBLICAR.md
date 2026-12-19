@@ -7,16 +7,19 @@ La página publicada solo necesita unos 135 MB. **Sube solo la carpeta `sitio/`,
 
 1. Edita los originales (`contenido.js`, las páginas `.html`, `portada/`, `capitulos/leer.html`, `juego/`).
 2. Si agregaste videos o capítulos: `node portada/armar-miniaturas.mjs`.
-3. Arma la carpeta para subir: `node portada/armar-sitio.mjs https://lashistoriasdecamila.com`
-   (sin el dominio también funciona, pero sin `sitemap.xml` y sin foto en la vista previa al compartir el enlace).
-   Si al final dice `FALTAN`, no la subas: arregla lo que dice y vuelve a correrlo.
-4. Sube el contenido de `sitio/` a tu hosting, reemplazando lo anterior.
+3. Comprueba que todo esté: `node portada/armar-sitio.mjs https://lashistoriasdecamila.com`. Si al final dice `FALTAN`, arregla lo que dice antes de subir.
+4. Súbelo a GitHub (`git add -A`, `git commit`, `git push`). GitHub arma el sitio y lo publica solo en unos minutos
+   (`.github/workflows/publicar.yml`; se ve en la pestaña **Actions** del repo).
+
+El repo `jeffrymesonm/lashistoriasdecamila` es **público**: no guardes ahí claves, correos privados ni capítulos sin publicar.
 
 ## La primera vez
 
-1. **Hosting.** Sirve cualquier hosting de páginas estáticas (por ejemplo Netlify, Cloudflare Pages o GitHub Pages).
-   Todos usan solos el `404.html`.
-2. **Dominio.** Es `lashistoriasdecamila.com`. Conéctalo al hosting desde el DNS del dominio y vuelve a armar `sitio/` (paso 3 de arriba).
+1. **Hosting.** GitHub Pages, desde el repo `jeffrymesonm/lashistoriasdecamila`.
+2. **Dominio.** `lashistoriasdecamila.com`, en Namecheap → Advanced DNS. Borra los registros que vienen de fábrica y agrega:
+   - Cuatro registros **A**, host `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
+   - Un registro **CNAME**, host `www`: `jeffrymesonm.github.io`.
+   Cuando el dominio ya apunte ahí, en GitHub → Settings → Pages marca **Enforce HTTPS**.
 3. **Google Search Console.** Agrega el dominio y envía `https://lashistoriasdecamila.com/sitemap.xml`.
 4. **AdSense.** Solicítalo con el dominio ya funcionando. Cuando te aprueben:
    - Pega la etiqueta que te dan en el `<head>` de `index.html`, `sobre.html`, `privacidad.html`, `terminos.html` y `capitulos/leer.html`.
@@ -27,7 +30,8 @@ La página publicada solo necesita unos 135 MB. **Sube solo la carpeta `sitio/`,
 ## Lo que ya está
 
 - Política de privacidad (`privacidad.html`), términos de uso (`terminos.html`) y página sobre la serie con contacto (`sobre.html#contacto`), enlazadas desde el pie de la página principal, el lector y el inicio del juego.
-- Propinas por Ko-fi (https://ko-fi.com/lashistoriasdecamila): sección «Invítale unos fideos a Camila» y botón «Apoyar» en la página principal, aviso en la última página de la historieta y enlaces en `sobre.html` y `terminos.html`. Si cambias el usuario de Ko-fi, busca `ko-fi.com/` en esos archivos, en `capitulos/leer.html` y en `capitulos/herramientas/lector-plantilla.html`.
+- Propinas por Ko-fi (https://ko-fi.com/lashistoriasdecamila): sección «Invítale unos fideos a Camila» con el panel de Ko-fi y botón «Apoyar» en la página principal, aviso en la última página de la historieta y enlaces en `sobre.html` y `terminos.html`. Si cambias el usuario de Ko-fi, busca `ko-fi.com/` en esos archivos, en `links/index.html`, en `capitulos/leer.html` y en `capitulos/herramientas/lector-plantilla.html`.
+- Página para la bio: `https://lashistoriasdecamila.com/links` (`links/index.html`), con YouTube, Instagram y Ko-fi.
 - `robots.txt`, `404.html`, ícono para el celular y datos para la vista previa al compartir.
 
 ## Pendiente

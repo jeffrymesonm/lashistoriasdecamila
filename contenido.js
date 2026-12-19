@@ -10,6 +10,7 @@
 window.CONTENIDO = {
   marcador: { dia: 27, glowup: 98, boda: 30 },
 
+  // Si cambias un enlace aquí, cámbialo también en links/index.html (la página para la bio).
   redes: [
     { red: "instagram", nombre: "Instagram", usuario: "@camiglowup1", url: "https://www.instagram.com/camiglowup1/" },
     { red: "youtube", nombre: "YouTube", usuario: "@Pixelanimation-d", url: "https://www.youtube.com/@Pixelanimation-d" },
