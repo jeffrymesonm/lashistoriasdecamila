@@ -31,7 +31,7 @@ El repo `jeffrymesonm/lashistoriasdecamila` es **público**: no guardes ahí cla
 
 - Política de privacidad (`privacidad.html`), términos de uso (`terminos.html`) y página sobre la serie con contacto (`sobre.html#contacto`), enlazadas desde el pie de la página principal, el lector y el inicio del juego.
 - Propinas por Ko-fi (https://ko-fi.com/lashistoriasdecamila): sección «Invítale unos fideos a Camila» con el panel de Ko-fi y botón «Apoyar» en la página principal, aviso en la última página de la historieta y enlaces en `sobre.html` y `terminos.html`. Si cambias el usuario de Ko-fi, busca `ko-fi.com/` en esos archivos, en `links/index.html`, en `capitulos/leer.html` y en `capitulos/herramientas/lector-plantilla.html`.
-- Página para la bio: `https://lashistoriasdecamila.com/links` (`links/index.html`), con YouTube, Instagram y Ko-fi.
+- Página para la bio: `https://lashistoriasdecamila.com/links` (`links/index.html`), con YouTube, Instagram, TikTok y Ko-fi.
 - `robots.txt`, `404.html`, ícono para el celular y datos para la vista previa al compartir.
 
 ## Pendiente

@@ -14,7 +14,7 @@ window.CONTENIDO = {
   redes: [
     { red: "instagram", nombre: "Instagram", usuario: "@camiglowup1", url: "https://www.instagram.com/camiglowup1/" },
     { red: "youtube", nombre: "YouTube", usuario: "@Pixelanimation-d", url: "https://www.youtube.com/@Pixelanimation-d" },
-    { red: "tiktok", nombre: "TikTok", usuario: "", url: "" },
+    { red: "tiktok", nombre: "TikTok", usuario: "@camiglowup1", url: "https://www.tiktok.com/@camiglowup1" },
   ],
 
   // num = número del capítulo; dia = el día de la serie que cuenta.
