@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import { armarHistoria } from "./armar-historia.mjs";
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const destino = path.join(raiz, "sitio");
@@ -61,11 +62,15 @@ const lector = fs.readFileSync(path.join(raiz, "capitulos/leer.html"), "utf8");
 const CAPS = JSON.parse(lector.match(/const CAPS = (\[.*?\]);\n/s)[1]);
 for (const c of CAPS) for (const p of c.paginas) copiar(`capitulos/${c.dir}/paginas/${p}`);
 
-// 3. El juego, sin pruebas, herramientas ni capturas.
+// 3. La historia en texto: una página por capítulo y su índice, hechas con portada/textos/.
+const historia = armarHistoria(raiz);
+for (const rel of historia.rutas) copiar(rel);
+
+// 4. El juego, sin pruebas, herramientas ni capturas.
 copiarCarpeta("juego", new Set(["node_modules", "tests", "herramientas", "capturas", "package.json", "package-lock.json", "LEEME.md"]));
 
-// 4. Con dominio: direcciones completas, sitemap y robots.
-const paginas = ["index.html", "capitulos/leer.html", "juego/index.html", "links/index.html", "sobre.html", "privacidad.html", "terminos.html"];
+// 5. Con dominio: direcciones completas, sitemap y robots.
+const paginas = ["index.html", "capitulos/leer.html", ...historia.rutas, "juego/index.html", "links/index.html", "sobre.html", "privacidad.html", "terminos.html"];
 const urlDe = (rel) => `${dominio}/${rel.replace(/(^|\/)index\.html$/, "$1")}`;
 if (dominio) {
   for (const rel of paginas) {
@@ -85,7 +90,7 @@ if (dominio) {
   archivos++;
 }
 
-// 5. Revisión: todo lo que enlazan las páginas existe en sitio/.
+// 6. Revisión: todo lo que enlazan las páginas existe en sitio/.
 const faltan = [];
 const existe = (rel) => fs.existsSync(path.join(destino, rel));
 for (const rel of [...paginas, "404.html"]) {
@@ -108,6 +113,7 @@ for (const c of capitulos) {
 console.log(`sitio/ listo: ${archivos} archivos, ${(bytes / 1024 / 1024).toFixed(1)} MB.`);
 if (!dominio) console.log("Sin dominio: no hay sitemap.xml y las vistas previas al compartir el enlace pueden salir sin foto. Cuando tengas el dominio: node portada/armar-sitio.mjs https://tu-dominio.com");
 if (!fs.existsSync(path.join(raiz, "ads.txt"))) console.log("Sin ads.txt: cuando AdSense te dé tu línea, guárdala en ads.txt (en la carpeta del proyecto) y vuelve a correr esto.");
+if (historia.sinTexto.length) console.log(`Sin página de texto: capítulos ${historia.sinTexto.join(", ")}. Se escriben en portada/textos/capitulo-NN.md (mira uno de los que ya están).`);
 if (faltan.length) {
   console.error(`FALTAN ${faltan.length}:\n  ${faltan.join("\n  ")}`);
   process.exit(1);

@@ -45,6 +45,7 @@
   .barra { display:flex; align-items:center; gap:10px; padding:10px 14px; background:var(--panel); border-bottom:3px solid #000; flex-wrap:wrap; }
   .barra .titulo { flex:1; min-width:140px; text-align:center; font-weight:800; }
   .barra .titulo small { display:block; color:var(--suave); font-weight:500; }
+  .barra .titulo a, #indice header a:not(.btn) { color:#fff; font-weight:700; }
   select { background:#fff; color:#1d1b26; border:3px solid #000; border-radius:12px; padding:8px 10px; max-width:100%; }
   #escena { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:10px; position:relative; touch-action:pan-y; }
   #pagina { max-width:100%; max-height:100%; width:auto; height:auto; display:block; border:3px solid #000; border-radius:6px; background:#000; box-shadow:0 8px 30px rgba(0,0,0,.5); user-select:none; }
@@ -62,7 +63,7 @@
   <header>
     <a class="btn gris inicio" href="../index.html">← Inicio</a>
     <h1>La historia de <span style="color:var(--rosa)">Camila</span></h1>
-    <small id="resumen"></small><br>
+    <small><span id="resumen"></span> · <a href="../historia/index.html">Leer la historia en texto</a></small><br>
     <button class="btn rosa" id="continuar" type="button"></button>
   </header>
   <div class="rejilla" id="rejilla"></div>
@@ -76,7 +77,7 @@
   <div class="barra">
     <a class="btn gris" href="../index.html">Inicio</a>
     <button class="btn gris" id="aIndice" type="button">☰ Capítulos</button>
-    <div class="titulo"><span id="tCap"></span><small id="tPag"></small></div>
+    <div class="titulo"><span id="tCap"></span><small><span id="tPag"></span><span id="tTexto"> · <a id="aTexto">Leerlo en texto</a></span></small></div>
     <select id="selCap" aria-label="Ir a un capítulo"></select>
   </div>
   <div id="escena">
@@ -128,6 +129,8 @@ function mostrar() {
   $("pagina").alt = cap.titulo + ", página " + (p + 1);
   $("tCap").textContent = cap.titulo;
   $("tPag").textContent = "Página " + (p + 1) + " de " + cap.paginas.length;
+  $("tTexto").hidden = !cap.texto;
+  if (cap.texto) $("aTexto").href = cap.texto;
   $("cuenta").textContent = (p + 1) + " / " + cap.paginas.length;
   $("selCap").value = String(c);
   const sig = siguiente(), ant = anterior();

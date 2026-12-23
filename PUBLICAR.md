@@ -7,8 +7,9 @@ La página publicada solo necesita unos 135 MB: el repo lleva solo eso (lo decid
 
 1. Edita los originales (`contenido.js`, las páginas `.html`, `portada/`, `capitulos/leer.html`, `juego/`).
 2. Si agregaste videos o capítulos: `node portada/armar-miniaturas.mjs`.
-3. Comprueba que todo esté: `node portada/armar-sitio.mjs https://lashistoriasdecamila.com`. Si al final dice `FALTAN`, arregla lo que dice antes de subir.
-4. Súbelo a GitHub (`git add -A`, `git commit`, `git push`). GitHub arma el sitio y lo publica solo en unos minutos
+3. Si agregaste un capítulo, escribe también su texto en `portada/textos/capitulo-NN.md` (copia el formato de uno que ya esté). De ahí salen su página en `historia/`, el índice y el sitemap. Sin texto, el capítulo se publica igual, pero sin página propia, y el paso 4 te lo avisa. Haz el texto antes de correr `armar-lector.mjs`, para que el lector lo enlace.
+4. Comprueba que todo esté: `node portada/armar-sitio.mjs https://lashistoriasdecamila.com`. Si al final dice `FALTAN`, arregla lo que dice antes de subir.
+5. Súbelo a GitHub (`git add -A`, `git commit`, `git push`). GitHub arma el sitio y lo publica solo en unos minutos
    (`.github/workflows/publicar.yml`; se ve en la pestaña **Actions** del repo).
 
 El repo `jeffrymesonm/lashistoriasdecamila` es **público**: no guardes ahí claves, correos privados ni capítulos sin publicar.
@@ -22,13 +23,15 @@ El repo `jeffrymesonm/lashistoriasdecamila` es **público**: no guardes ahí cla
    Cuando el dominio ya apunte ahí, en GitHub → Settings → Pages marca **Enforce HTTPS**.
 3. **Google Search Console.** Agrega el dominio y envía `https://lashistoriasdecamila.com/sitemap.xml`.
 4. **AdSense.** Solicítalo con el dominio ya funcionando. Cuando te aprueben:
-   - Pega la etiqueta que te dan en el `<head>` de `index.html`, `sobre.html`, `privacidad.html`, `terminos.html` y `capitulos/leer.html`.
+   - Pega la etiqueta que te dan en el `<head>` de `index.html`, `sobre.html`, `privacidad.html` y `terminos.html`, y en la plantilla de `portada/armar-historia.mjs` (así sale en todas las páginas de `historia/`).
+   - `capitulos/leer.html` déjalo para después de la aprobación: solo tiene dibujos, y Google pide páginas con texto. Cuando la pongas, pégala también en `capitulos/herramientas/lector-plantilla.html`.
    - Guarda la línea de `ads.txt` que te dan en un archivo `ads.txt` en la carpeta del proyecto (al lado de `index.html`) y vuelve a armar `sitio/`: se copia solo.
    - En AdSense, **Privacidad y mensajes**: crea el mensaje de consentimiento para Europa, el Reino Unido y Suiza. La política de privacidad ya dice que se va a pedir.
 5. **Anuncios del juego.** Son un programa aparte (H5 Games Ads): los pasos están en `juego/LEEME.md`.
 
 ## Lo que ya está
 
+- La historia en texto: una página por capítulo (`https://lashistoriasdecamila.com/historia/`), enlazada desde la portada, el lector y los pies de página. Los textos se editan en `portada/textos/`; `historia/` se hace sola. Google pide texto suficiente para aprobar AdSense, y la historieta sola son imágenes. Pruebas: `node --test portada/historia.test.mjs`.
 - Política de privacidad (`privacidad.html`), términos de uso (`terminos.html`) y página sobre la serie con contacto (`sobre.html#contacto`), enlazadas desde el pie de la página principal, el lector y el inicio del juego.
 - Propinas por Ko-fi (https://ko-fi.com/lashistoriasdecamila): sección «Invítale unos fideos a Camila» con el panel de Ko-fi y botón «Apoyar» en la página principal, aviso en la última página de la historieta y enlaces en `sobre.html` y `terminos.html`. Si cambias el usuario de Ko-fi, busca `ko-fi.com/` en esos archivos, en `links/index.html`, en `capitulos/leer.html` y en `capitulos/herramientas/lector-plantilla.html`.
 - Página para la bio: `https://lashistoriasdecamila.com/links` (`links/index.html`), con YouTube, Instagram, TikTok y Ko-fi.

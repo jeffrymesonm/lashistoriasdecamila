@@ -3,6 +3,7 @@
 
 node_modules/
 /sitio/
+/historia/
 /docs/
 /.playwright-mcp/
 /.superpowers/

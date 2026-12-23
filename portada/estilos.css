@@ -325,6 +325,29 @@ img { display: block; max-width: 100%; height: auto; }
 .documento .acciones { margin-top: 18px; }
 .documento .boton { color: var(--tinta); }
 
+/* ---------- La historia en texto ---------- */
+.hasta-ahora { margin-top: 44px; }
+.hasta-ahora h3 { font-size: 1.5rem; }
+.hasta-ahora p { margin-top: 12px; max-width: 68ch; }
+.hasta-ahora .acciones { margin-top: 18px; }
+.cuento { width: min(760px, 100% - 32px); }
+.cuento-cabeza { display: grid; grid-template-columns: 240px 1fr; gap: clamp(20px, 4vw, 40px); align-items: center; }
+.cuento-cabeza img, .vineta img { border: 3px solid var(--tinta); border-radius: 14px; background: var(--lila-claro); }
+.cuento-cabeza img { width: 100%; box-shadow: 5px 5px 0 var(--tinta); }
+.vineta { display: block; width: min(420px, 100%); margin: 28px auto; }
+.vineta img { box-shadow: 5px 5px 0 var(--tinta); }
+.cuento-lista { list-style: none; padding: 0; max-width: none !important; margin-top: 30px !important; display: grid; gap: 24px; }
+.cuento-lista li { margin: 0 !important; display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: center; }
+.cuento-lista img { border: 3px solid var(--tinta); border-radius: 10px; box-shadow: 3px 3px 0 var(--tinta); }
+.cuento-lista h2 { margin: 0; font-size: 1.35rem; }
+.cuento-lista h2 a { font-weight: 400; color: var(--tinta); }
+.cuento-lista p { margin-top: 6px; }
+.documento nav.acciones { margin-top: 34px; }
+@media (max-width: 620px) {
+  .cuento-cabeza { grid-template-columns: 1fr; }
+  .cuento-cabeza > a { width: min(240px, 100%); }
+}
+
 /* ---------- Reproductor ---------- */
 .reproductor {
   width: min(400px, 92vw, calc((90vh - 80px) * 9 / 16)); max-height: none; padding: 0; border: 3px solid var(--tinta); border-radius: 22px;
