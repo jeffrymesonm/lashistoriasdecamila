@@ -52,7 +52,7 @@ const copiarCarpeta = (rel, saltar = new Set()) => {
 // 1. Página principal, páginas de texto y lo que usan.
 for (const f of ["index.html", "contenido.js", "sobre.html", "privacidad.html", "terminos.html", "404.html", "robots.txt", "links/index.html"]) copiar(f);
 if (fs.existsSync(path.join(raiz, "ads.txt"))) copiar("ads.txt");
-for (const f of ["portada/estilos.css", "portada/portada.js"]) copiar(f);
+for (const f of ["portada/estilos.css", "portada/portada.js", "portada/estadisticas.js"]) copiar(f);
 copiarCarpeta("portada/img");
 copiarCarpeta("portada/miniaturas");
 
@@ -72,6 +72,14 @@ copiarCarpeta("juego", new Set(["node_modules", "tests", "herramientas", "captur
 // 5. Con dominio: direcciones completas, sitemap y robots.
 const paginas = ["index.html", "capitulos/leer.html", ...historia.rutas, "juego/index.html", "links/index.html", "sobre.html", "privacidad.html", "terminos.html"];
 const urlDe = (rel) => `${dominio}/${rel.replace(/(^|\/)index\.html$/, "$1")}`;
+// Las estadísticas (con su aviso) van en todas las páginas: se agregan aquí para que ninguna se quede sin ellas.
+for (const rel of paginas) {
+  const f = path.join(destino, rel);
+  const subir = "../".repeat(rel.split("/").length - 1);
+  const s = fs.readFileSync(f, "utf8").replace(/<\/body>(?![\s\S]*<\/body>)/, `<script src="${subir}portada/estadisticas.js"></script>\n</body>`);
+  if (!s.includes("portada/estadisticas.js")) throw new Error(`${rel}: no encontré </body> para poner las estadísticas`);
+  fs.writeFileSync(f, s);
+}
 if (dominio) {
   for (const rel of paginas) {
     const f = path.join(destino, rel);
