@@ -86,7 +86,7 @@
   // Las dos respuestas se ven igual a propósito.
   const aviso = document.createElement("section");
   // En el lector, el juego y /links los botones están abajo: ahí el aviso sale arriba, para no taparlos.
-  aviso.className = document.querySelector("#lector, #app, .links") ? "aviso-datos arriba" : "aviso-datos";
+  aviso.className = document.querySelector("#lector, #app, #marco, .links") ? "aviso-datos arriba" : "aviso-datos";
   aviso.setAttribute("aria-label", "Cookies");
   aviso.hidden = true;
   aviso.innerHTML = `<p>¿Podemos contar tu visita con Google Analytics? Usa cookies y nos muestra qué les gusta más.

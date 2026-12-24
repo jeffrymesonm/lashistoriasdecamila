@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¡Que no te reconozca! · juego de Las historias de Camila</title>
+<meta name="description" content="Ayuda a Camila a hacer lo suyo sin que Valeria la reconozca. Cinco niveles, de la tienda a la boda. Juego gratis de lashistoriasdecamila.">
+<link rel="icon" href="../../juego/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../portada/img/icono-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¡Que no te reconozca! · lashistoriasdecamila">
+<meta property="og:description" content="«¿Te conozco…?» Escóndete de Valeria… hasta el día de la boda.">
+<meta property="og:image" content="../comun/img/tarjeta-escondite.jpg">
+<meta property="og:site_name" content="Las historias de Camila">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comun/estilos.css">
+<style>
+#marco { width: min(100vw, 56.25vh); width: min(100vw, 56.25dvh); }
+#boton-fideo { position: absolute; z-index: 1; transform: translateY(50%); white-space: nowrap; }
+#boton-fideo:active { transform: translateY(50%) translate(2px, 2px); }
+#boton-fideo b { font-weight: 400; }
+#cara-fideo { width: 40px; height: 30px; vertical-align: middle; margin: -8px 4px -6px -4px; }
+</style>
+</head>
+<body class="pagina-juego">
+<main id="marco">
+  <canvas id="lienzo" aria-label="Camila en una sala con Valeria: arrastra el dedo para caminar (o usa las flechas) y métete detrás de los muebles para esconderte"></canvas>
+  <div class="esquina">
+    <button id="boton-sonido" class="redondo" type="button">🔊</button>
+    <button id="boton-pausa" class="redondo" type="button" aria-label="Pausa">⏸</button>
+  </div>
+
+  <button id="boton-fideo" class="boton boton-mango boton-chico" type="button" hidden><canvas id="cara-fideo" width="96" height="72" aria-hidden="true"></canvas>Fideo <b>×2</b></button>
+
+  <section id="p-inicio" class="pantalla pantalla-inicio">
+    <h1 class="titulo">¡Que no te<br><em>reconozca!</em></h1>
+    <div class="tarjeta">
+      <ul class="pasos">
+        <li><span>👆</span><span>Arrastra el dedo para caminar.</span></li>
+        <li><span>🪴</span><span>Métete en los muebles con borde verde: ahí no te ve.</span></li>
+        <li><span>💙</span><span>Fideo distrae a Valeria… dos veces.</span></li>
+      </ul>
+      <div class="columna" id="niveles"></div>
+    </div>
+    <p class="pie globo legal"><a href="../index.html">Más juegos</a> · <a href="../../index.html">Inicio</a> · <a href="../../privacidad.html">Privacidad</a></p>
+  </section>
+
+  <section id="p-pausa" class="pantalla velo" hidden>
+    <div class="tarjeta">
+      <h2 class="titulo-fin">Pausa</h2>
+      <button id="boton-seguir" class="boton boton-grande" type="button" data-foco>Seguir</button>
+      <button id="boton-reiniciar" class="boton boton-mango" type="button">Empezar de nuevo</button>
+      <button id="boton-salir" class="boton boton-claro" type="button">Salir</button>
+    </div>
+  </section>
+
+  <section id="p-fin" class="pantalla velo" hidden>
+    <div class="tarjeta">
+      <h2 class="titulo-fin" id="fin-titulo">¡Ni se enteró!</h2>
+      <p class="puntos" id="fin-estrellas" aria-hidden="true">⭐⭐⭐</p>
+      <p class="dicho" id="fin-dicho"></p>
+      <p class="chico" id="fin-detalle"></p>
+      <div class="columna">
+        <button id="boton-revivir" class="boton boton-mango" type="button">Fideo te salva: seguir</button>
+        <button id="boton-siguiente" class="boton" type="button">Siguiente nivel</button>
+        <button id="boton-otra" class="boton" type="button" data-foco>Otra vez</button>
+        <a id="enlace-historia" class="boton boton-cielo boton-chico" href="../../capitulos/leer.html">Lee la historia</a>
+        <div class="fila">
+          <button id="boton-compartir" class="boton boton-uva boton-chico" type="button">Compartir</button>
+          <button id="boton-menu" class="boton boton-claro boton-chico" type="button">Niveles</button>
+        </div>
+      </div>
+      <p class="chico" id="fin-aviso" role="status"></p>
+    </div>
+  </section>
+  <div id="cargando">Cargando…</div>
+</main>
+<script src="../../contenido.js"></script>
+<script src="../../juego/anuncios.js"></script>
+<script src="../comun/munecos/camila-uniforme.js"></script>
+<script src="../comun/munecos/camila-dulce.js"></script>
+<script src="../comun/munecos/camila-rosa.js"></script>
+<script src="../comun/munecos/camila-boda.js"></script>
+<script src="../comun/munecos/valeria.js"></script>
+<script src="../comun/munecos/valeria-boda.js"></script>
+<script src="../comun/munecos/mateo-boda.js"></script>
+<script src="../comun/munecos/daniela-boda.js"></script>
+<script src="../comun/munecos/fideo.js"></script>
+<script src="../comun/objetos.js"></script>
+<script src="../comun/sonido.js"></script>
+<script src="../comun/motor.js"></script>
+<script src="../comun/base.js"></script>
+<script src="logica.js"></script>
+<script src="muebles.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>

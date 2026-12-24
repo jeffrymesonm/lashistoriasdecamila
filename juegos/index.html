@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Juegos · Las historias de Camila</title>
+<meta name="description" content="Cuatro juegos gratis de Las historias de Camila: esconderse de Valeria, volar con Fideo, bailar salsa sin pisotones y hacerle un glow-up a Camila.">
+<link rel="icon" href="../juego/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../portada/img/icono-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Juegos · lashistoriasdecamila">
+<meta property="og:description" content="Escóndete de Valeria, vuela con Fideo, baila con Mateo y cámbiale el look a Camila.">
+<meta property="og:image" content="comun/img/tarjeta-escondite.jpg">
+<meta property="og:site_name" content="Las historias de Camila">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comun/estilos.css">
+<style>
+body { background: var(--uva) radial-gradient(circle, rgba(255,255,255,.16) 3px, transparent 4px) 0 0 / 34px 34px; }
+.hoja { width: min(100% - 28px, 1040px); margin: 0 auto; padding: 26px 0 30px; display: grid; gap: 24px; justify-items: center; }
+.hoja > .titulo { text-align: center; }
+.juegos { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.juegos a { display: grid; grid-template-rows: auto 1fr; height: 100%; border: 4px solid var(--tinta); border-radius: 22px; background: var(--papel); box-shadow: 6px 6px 0 var(--tinta); overflow: hidden; text-decoration: none; transition: transform .1s, box-shadow .1s; }
+.juegos a:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--tinta); }
+.juegos a:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--tinta); }
+.juegos img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; object-position: 50% 22%; border-bottom: 4px solid var(--tinta); background: var(--mango); }
+.juegos .texto { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center; padding: 14px 16px 16px; }
+.juegos .nombre { font-family: var(--display); font-weight: 400; font-size: 1.6rem; line-height: 1.02; }
+.juegos .texto > span { line-height: 1.35; }
+.juegos .boton { grid-row: 1 / 3; grid-column: 2; }
+@media (prefers-reduced-motion: reduce) { .juegos a { transition: none; } }
+</style>
+</head>
+<body>
+<main class="hoja">
+  <h1 class="titulo">Juega con <em>Camila</em></h1>
+  <ul class="juegos">
+    <li><a href="escondite/index.html"><img src="comun/img/tarjeta-escondite.jpg" alt="Camila asomada detrás de un perchero mientras Valeria la busca" width="1200" height="630"><span class="texto"><strong class="nombre">¡Que no te reconozca!</strong><span>Haz lo tuyo sin que Valeria te vea.</span><span class="boton boton-chico">Jugar</span></span></a></li>
+    <li><a href="fideo/index.html"><img src="comun/img/tarjeta-fideo.jpg" alt="Fideo vuela entre lentes mientras Valeria tira pintura azul" width="1200" height="630"><span class="texto"><strong class="nombre">Fideo, el espía</strong><span>Atrapa los lentes y esquiva la pintura.</span><span class="boton boton-chico boton-mango">Jugar</span></span></a></li>
+    <li><a href="pisotones/index.html"><img src="comun/img/tarjeta-pisotones.jpg" alt="Camila le pisa el pie a Mateo bailando salsa" width="1200" height="630" loading="lazy"><span class="texto"><strong class="nombre">Cero pisotones</strong><span>Baila salsa con Mateo… sin pisarlo.</span><span class="boton boton-chico boton-menta">Jugar</span></span></a></li>
+    <li><a href="../juego/index.html"><img src="../portada/img/juego.jpg" alt="Camila en su cuarto, lista para cambiarle el look" width="1200" height="630" loading="lazy"><span class="texto"><strong class="nombre">Glow-up de Camila</strong><span>Cámbiale el look a Camila y a sus amigos.</span><span class="boton boton-chico boton-uva">Jugar</span></span></a></li>
+  </ul>
+  <p class="pie globo legal"><a href="../index.html">Inicio</a> · <a href="../capitulos/leer.html">Lee la historia</a> · <a href="../privacidad.html">Privacidad</a></p>
+</main>
+</body>
+</html>

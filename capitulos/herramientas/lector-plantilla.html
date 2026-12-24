@@ -56,7 +56,10 @@
   .apoyo { text-align:center; padding:10px 14px; background:var(--rosa); color:#1d1b26; border-top:3px solid #000; font-weight:700; }
   .apoyo a { color:inherit; font-weight:900; }
   @media (max-width:560px) { .btn { padding:10px 12px; } .pie { gap:8px; } .pie .cuenta { min-width:84px; } }
-</style></head>
+  [hidden] { display:none !important; }
+  .leyendo #indice { display:none; } /* al cambiar de capítulo no se asoma el índice mientras carga */
+</style>
+<script>if (/^#camila-cap\d+\/\d+$/.test(location.hash)) document.documentElement.classList.add("leyendo");</script></head>
 <body>
 
 <section id="indice">
@@ -82,14 +85,18 @@
   </div>
   <div id="escena">
     <button class="zona izq" id="zIzq" type="button" aria-label="Página anterior"></button>
+    <a class="zona izq" id="lIzq" aria-label="Capítulo anterior" hidden></a>
     <img id="pagina" alt="">
     <button class="zona der" id="zDer" type="button" aria-label="Página siguiente"></button>
+    <a class="zona der" id="lDer" aria-label="Siguiente capítulo" hidden></a>
   </div>
   <div class="apoyo" id="apoyo" hidden>¡Ya estás al día! ¿Te gustó? <a href="https://ko-fi.com/lashistoriasdecamila" target="_blank" rel="noopener">Apoya la serie en Ko-fi</a></div>
   <div class="pie">
     <button class="btn" id="bAnt" type="button">← Anterior</button>
+    <a class="btn" id="lAnt" hidden>← Capítulo anterior</a>
     <div class="cuenta" id="cuenta"></div>
     <button class="btn" id="bSig" type="button">Siguiente →</button>
+    <a class="btn" id="lSig" hidden>Siguiente capítulo →</a>
   </div>
 </section>
 
@@ -98,6 +105,7 @@ const CAPS = __DATOS__;
 const $ = (id) => document.getElementById(id);
 const GUARDA = "camila-lector-posicion";
 let c = 0, p = 0; // capítulo y página actuales (0-based)
+let leyendo = false; // ya se abrió un capítulo desde que cargó la página
 
 function url(ci, pi) { return CAPS[ci].dir + "/paginas/" + CAPS[ci].paginas[pi]; }
 function precargar(ci, pi) { if (CAPS[ci] && CAPS[ci].paginas[pi]) { const i = new Image(); i.src = url(ci, pi); } }
@@ -114,6 +122,19 @@ function anterior() {
   return null;
 }
 
+// Pasar a OTRO capítulo carga la página de nuevo (?c=3#camila-cap03/1). Google pone sus anuncios de pantalla completa
+// cuando se carga una página: así pueden salir entre capítulos y nunca en medio de uno. Por eso en el cambio de capítulo
+// los botones son enlaces de verdad. El ?c= solo sirve para que el navegador cargue; el capítulo lo dice el #.
+function enlace(v) { return "?c=" + (v[0] + 1) + "#" + CAPS[v[0]].id + "/" + (v[1] + 1); }
+function abrir(v) {
+  if (!v) return;
+  if (!leyendo || v[0] === c) return irA(v[0], v[1]);
+  const a = document.createElement("a");
+  a.href = enlace(v);
+  document.body.append(a);
+  a.click();
+}
+
 function irA(ci, pi, empujar) {
   c = ci; p = pi;
   const h = "#" + CAPS[c].id + "/" + (p + 1);
@@ -122,6 +143,7 @@ function irA(ci, pi, empujar) {
 }
 
 function mostrar() {
+  leyendo = true;
   $("indice").style.display = "none";
   $("lector").style.display = "flex";
   const cap = CAPS[c];
@@ -137,8 +159,13 @@ function mostrar() {
   $("bAnt").disabled = !ant;
   $("bSig").disabled = !sig;
   $("apoyo").hidden = Boolean(sig); // solo en la última página publicada
-  $("bAnt").textContent = ant && ant[0] !== c ? "← Capítulo anterior" : "← Anterior";
-  $("bSig").textContent = sig && sig[0] !== c ? "Siguiente capítulo →" : "Siguiente →";
+  for (const [v, boton, liga] of [[sig, "bSig", "lSig"], [sig, "zDer", "lDer"], [ant, "bAnt", "lAnt"], [ant, "zIzq", "lIzq"]]) {
+    const otro = Boolean(v) && v[0] !== c, foco = [$(boton), $(liga)].includes(document.activeElement);
+    $(boton).hidden = otro;
+    $(liga).hidden = !otro;
+    if (otro) $(liga).href = enlace(v);
+    if (foco) $(otro ? liga : boton).focus({ preventScroll: true });
+  }
   document.title = cap.titulo + " · pág. " + (p + 1) + " · La historia de Camila";
   localStorage.setItem(GUARDA, c + "/" + p);
   if (sig) precargar(sig[0], sig[1]);
@@ -155,7 +182,7 @@ function mostrarIndice() {
     if (CAPS[gc] && CAPS[gc].paginas[gp]) {
       $("continuar").style.display = "inline-block";
       $("continuar").textContent = "▶ Continuar: " + CAPS[gc].titulo + " · pág. " + (gp + 1);
-      $("continuar").onclick = () => irA(gc, gp);
+      $("continuar").onclick = () => abrir([gc, gp]);
     }
   }
 }
@@ -175,7 +202,7 @@ CAPS.forEach((cap, i) => {
   const b = document.createElement("button");
   b.className = "tarjeta"; b.type = "button";
   b.innerHTML = '<img loading="lazy" src="' + cap.dir + "/paginas/" + cap.paginas[0] + '" alt=""><div><b>Capítulo ' + (i + 1) + "</b><span>" + cap.corto + "</span><small>" + cap.paginas.length + " páginas</small></div>";
-  b.onclick = () => irA(i, 0);
+  b.onclick = () => abrir([i, 0]);
   $("rejilla").appendChild(b);
   const o = document.createElement("option");
   o.value = String(i); o.textContent = cap.titulo;
@@ -183,15 +210,14 @@ CAPS.forEach((cap, i) => {
 });
 
 // controles
-const ir = (v) => v && irA(v[0], v[1]);
-$("bSig").onclick = $("zDer").onclick = () => ir(siguiente());
-$("bAnt").onclick = $("zIzq").onclick = () => ir(anterior());
-$("selCap").onchange = (e) => irA(Number(e.target.value), 0);
+$("bSig").onclick = $("zDer").onclick = () => abrir(siguiente());
+$("bAnt").onclick = $("zIzq").onclick = () => abrir(anterior());
+$("selCap").onchange = (e) => abrir([Number(e.target.value), 0]);
 $("aIndice").onclick = () => { history.pushState(null, "", location.pathname); mostrarIndice(); };
 document.addEventListener("keydown", (e) => {
   if ($("lector").style.display !== "flex") return;
-  if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); ir(siguiente()); }
-  if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); ir(anterior()); }
+  if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); abrir(siguiente()); }
+  if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); abrir(anterior()); }
 });
 // deslizar con el dedo
 let x0 = null;
@@ -199,7 +225,7 @@ $("escena").addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }
 $("escena").addEventListener("touchend", (e) => {
   if (x0 === null) return;
   const dx = e.changedTouches[0].clientX - x0; x0 = null;
-  if (Math.abs(dx) > 50) ir(dx < 0 ? siguiente() : anterior());
+  if (Math.abs(dx) > 50) abrir(dx < 0 ? siguiente() : anterior());
 });
 window.addEventListener("popstate", desdeHash);
 desdeHash();

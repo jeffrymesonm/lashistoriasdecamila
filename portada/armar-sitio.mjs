@@ -68,11 +68,12 @@ for (const c of CAPS) for (const p of c.paginas) copiar(`capitulos/${c.dir}/pagi
 const historia = armarHistoria(raiz);
 for (const rel of historia.rutas) copiar(rel);
 
-// 4. El juego, sin pruebas, herramientas ni capturas.
+// 4. Los juegos, sin pruebas, herramientas ni capturas.
 copiarCarpeta("juego", new Set(["node_modules", "tests", "herramientas", "capturas", "package.json", "package-lock.json", "LEEME.md"]));
+copiarCarpeta("juegos", new Set(["tests", "herramientas", "LEEME.md"]));
 
 // 5. Con dominio: direcciones completas, sitemap y robots.
-const paginas = ["index.html", "capitulos/leer.html", ...historia.rutas, "juego/index.html", "links/index.html", "sobre.html", "privacidad.html", "terminos.html"];
+const paginas = ["index.html", "capitulos/leer.html", ...historia.rutas, "juego/index.html", "juegos/index.html", "juegos/escondite/index.html", "juegos/fideo/index.html", "juegos/pisotones/index.html", "links/index.html", "sobre.html", "privacidad.html", "terminos.html"];
 const urlDe = (rel) => `${dominio}/${rel.replace(/(^|\/)index\.html$/, "$1")}`;
 // Las estadísticas (con su aviso) van en todas las páginas: se agregan aquí para que ninguna se quede sin ellas.
 for (const rel of paginas) {

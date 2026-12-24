@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fideo, el espía · juego de Las historias de Camila</title>
+<meta name="description" content="Vuela con Fideo, atrapa los lentes de Camila y esquiva la pintura azul de Valeria. Juego gratis de lashistoriasdecamila.">
+<link rel="icon" href="../../juego/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../portada/img/icono-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fideo, el espía · lashistoriasdecamila">
+<meta property="og:description" content="Atrapa los lentes, esquiva la pintura. ¿Hasta dónde llega tu Fideo?">
+<meta property="og:image" content="../comun/img/tarjeta-fideo.jpg">
+<meta property="og:site_name" content="Las historias de Camila">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comun/estilos.css">
+<style>
+  .ropero { display: flex; gap: 6px; justify-content: center; width: 100%; }
+  .ropero > * { flex: 1 1 0; min-width: 0; }
+  .prenda { width: 56px; min-height: 62px; border: 3px solid var(--tinta); border-radius: 14px; background: var(--papel); font-size: 1.5rem; line-height: 1.1; padding: 4px 2px; display: grid; place-items: center; }
+  .prenda small { display: block; font-size: .72rem; }
+  .prenda[aria-pressed="true"] { background: var(--mango); box-shadow: 3px 3px 0 var(--tinta); }
+  .prenda:disabled { background: #e6dfd2; color: #5b5148; cursor: default; }
+</style>
+</head>
+<body class="pagina-juego">
+<main id="marco">
+  <canvas id="lienzo" aria-label="Fideo volando: arrastra el dedo o usa las flechas para moverlo"></canvas>
+  <div class="esquina">
+    <button id="boton-sonido" class="redondo" type="button">🔊</button>
+    <button id="boton-pausa" class="redondo" type="button" aria-label="Pausa">⏸</button>
+  </div>
+
+  <section id="p-inicio" class="pantalla pantalla-inicio">
+    <h1 class="titulo">Fideo,<br><em>el espía</em></h1>
+    <div class="tarjeta">
+      <ul class="pasos">
+        <li><span>👆</span><span>Arrastra el dedo: Fideo te sigue.</span></li>
+        <li><span>👓</span><span>Atrapa los lentes de Camila sin parar.</span></li>
+        <li><span>🎨</span><span>¡Esquiva la pintura de Valeria!</span></li>
+        <li><span>💧</span><span>Si asoma su gotero… róbaselo.</span></li>
+      </ul>
+      <button id="boton-jugar" class="boton boton-grande" type="button" data-foco>¡A volar!</button>
+      <p class="chico">Tu récord: <b id="record">0</b></p>
+      <div class="ropero" id="ropero" role="group" aria-label="Ropero de Fideo"></div>
+      <p class="chico" id="pista-ropero" role="status"></p>
+    </div>
+    <p class="pie globo legal"><a href="../index.html">Más juegos</a> · <a href="../../index.html">Inicio</a> · <a href="../../privacidad.html">Privacidad</a></p>
+  </section>
+
+  <section id="p-pausa" class="pantalla velo" hidden>
+    <div class="tarjeta">
+      <h2 class="titulo-fin">Pausa</h2>
+      <button id="boton-seguir" class="boton boton-grande" type="button" data-foco>Seguir</button>
+      <button id="boton-salir" class="boton boton-claro" type="button">Salir</button>
+    </div>
+  </section>
+
+  <section id="p-fin" class="pantalla velo" hidden>
+    <div class="tarjeta">
+      <h2 class="titulo-fin" id="fin-titulo">¡Quedó azul!</h2>
+      <p class="puntos" id="fin-puntos">0</p>
+      <p class="dicho" id="fin-dicho"></p>
+      <div class="columna">
+        <button id="boton-revivir" class="boton boton-mango" type="button">Camila lo limpia y sigue</button>
+        <button id="boton-otra" class="boton" type="button" data-foco>Otra vez</button>
+        <a id="enlace-historia" class="boton boton-cielo boton-chico" href="../../capitulos/leer.html">Lee la historia</a>
+        <div class="fila">
+          <button id="boton-compartir" class="boton boton-uva boton-chico" type="button">Compartir</button>
+          <button id="boton-menu" class="boton boton-claro boton-chico" type="button">Menú</button>
+        </div>
+      </div>
+      <p class="chico" id="fin-aviso" role="status"></p>
+    </div>
+  </section>
+  <div id="cargando">Cargando…</div>
+</main>
+<script src="../../contenido.js"></script>
+<script src="../../juego/anuncios.js"></script>
+<script src="../comun/munecos/fideo.js"></script>
+<script src="../comun/munecos/valeria.js"></script>
+<script src="../comun/munecos/valeria-boda.js"></script>
+<script src="../comun/objetos.js"></script>
+<script src="../comun/sonido.js"></script>
+<script src="../comun/motor.js"></script>
+<script src="../comun/base.js"></script>
+<script src="logica.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>

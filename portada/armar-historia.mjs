@@ -73,7 +73,7 @@ const pagina = ({ titulo, descripcion, imagen, cuerpo, enIndice }) => `<!DOCTYPE
   <nav class="menu" aria-label="Secciones">
     <a href="../index.html#historieta">Historieta</a>
     <a href="../index.html#episodios">Episodios</a>
-    <a href="../index.html#juego">Juego</a>
+    <a href="../index.html#juego">Juegos</a>
     <a href="../index.html#redes">Redes</a>
   </nav>
   <a class="apoyar" href="../index.html#apoyo">Apoyar</a>

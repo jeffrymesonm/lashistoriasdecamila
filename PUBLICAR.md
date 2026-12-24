@@ -26,6 +26,7 @@ El repo `jeffrymesonm/lashistoriasdecamila` es **público**: no guardes ahí cla
    - La etiqueta: `armar-sitio.mjs` la pone en el `<head>` de `index.html`, `sobre.html`, `privacidad.html`, `terminos.html` y todas las páginas de `historia/`. No la pegues en los originales: saldría dos veces, y `armar-sitio.mjs` se detiene con un aviso. Qué páginas la llevan lo dice `portada/anuncios.mjs`.
    - `ads.txt`, en la carpeta del proyecto: se copia solo a `sitio/`.
    - `capitulos/leer.html` no la lleva: solo tiene dibujos, y Google pide páginas con texto. Cuando AdSense apruebe la página, agrégalo en `portada/anuncios.mjs`.
+   - **Anuncios entre capítulos.** El lector carga la página de nuevo solo al cambiar de capítulo, para que ahí pueda salir una viñeta (el anuncio de pantalla completa de Google). Al activarlas, en AdSense → Anuncios automáticos → Superpuestos: activa las viñetas, elige cada cuánto (de 1 minuto a 1 hora) y **apaga los activadores adicionales**; si no, también saldrían a mitad de un capítulo, por ejemplo después de 30 segundos sin tocar la pantalla.
 
    Lo que falta, en AdSense: pedir la revisión de `lashistoriasdecamila.com` y, en **Privacidad y mensajes**, crear el mensaje de consentimiento para Europa, el Reino Unido y Suiza. La política de privacidad ya dice que se va a pedir.
 5. **Anuncios del juego.** Son un programa aparte (H5 Games Ads): los pasos están en `juego/LEEME.md`.

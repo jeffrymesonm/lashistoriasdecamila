@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cero pisotones · juego de Las historias de Camila</title>
+<meta name="description" content="Baila salsa con Camila y Mateo sin pisarle los pies. Tres canciones, del ensayo a la boda. Juego gratis de lashistoriasdecamila.">
+<link rel="icon" href="../../juego/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../portada/img/icono-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cero pisotones · lashistoriasdecamila">
+<meta property="og:description" content="Baila salsa con Mateo… sin pisarlo. ¿Puedes con cero pisotones?">
+<meta property="og:image" content="../comun/img/tarjeta-pisotones.jpg">
+<meta property="og:site_name" content="Las historias de Camila">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comun/estilos.css">
+</head>
+<body class="pagina-juego">
+<main id="marco">
+  <canvas id="lienzo" aria-label="Camila y Mateo bailando: toca el lado izquierdo o el derecho cuando la huella llegue abajo (o usa las flechas)"></canvas>
+  <div class="esquina">
+    <button id="boton-sonido" class="redondo" type="button">🔊</button>
+    <button id="boton-pausa" class="redondo" type="button" aria-label="Pausa">⏸</button>
+  </div>
+
+  <section id="p-inicio" class="pantalla pantalla-inicio">
+    <h1 class="titulo">Cero<br><em>pisotones</em></h1>
+    <div class="tarjeta">
+      <ul class="pasos">
+        <li><span>👣</span><span>Toca el lado <b>izquierdo</b> o <b>derecho</b> cuando la huella llegue al círculo.</span></li>
+        <li><span>⭐</span><span>En la estrella, toca donde sea: ¡vuelta!</span></li>
+        <li><span>🧊</span><span>Con 10 pisotones, Mateo se va por hielo.</span></li>
+      </ul>
+      <div class="columna" id="canciones"></div>
+      <p class="chico">Se oye mejor con sonido 🔊</p>
+    </div>
+    <p class="pie globo legal"><a href="../index.html">Más juegos</a> · <a href="../../index.html">Inicio</a> · <a href="../../privacidad.html">Privacidad</a></p>
+  </section>
+
+  <section id="p-pausa" class="pantalla velo" hidden>
+    <div class="tarjeta">
+      <h2 class="titulo-fin">Pausa</h2>
+      <button id="boton-seguir" class="boton boton-grande" type="button" data-foco>Seguir</button>
+      <button id="boton-reiniciar" class="boton boton-mango" type="button">Empezar de nuevo</button>
+      <button id="boton-salir" class="boton boton-claro" type="button">Salir</button>
+    </div>
+  </section>
+
+  <section id="p-fin" class="pantalla velo" hidden>
+    <div class="tarjeta">
+      <h2 class="titulo-fin" id="fin-titulo">¡Cero pisotones!</h2>
+      <p class="puntos" id="fin-estrellas" aria-hidden="true">⭐⭐⭐</p>
+      <p class="dicho" id="fin-dicho"></p>
+      <p class="chico" id="fin-detalle"></p>
+      <div class="columna">
+        <button id="boton-revivir" class="boton boton-mango" type="button">Ponerle hielo y seguir</button>
+        <button id="boton-siguiente" class="boton" type="button">Siguiente canción</button>
+        <button id="boton-otra" class="boton" type="button" data-foco>Otra vez</button>
+        <a id="enlace-historia" class="boton boton-cielo boton-chico" href="../../capitulos/leer.html">Lee la historia</a>
+        <div class="fila">
+          <button id="boton-compartir" class="boton boton-uva boton-chico" type="button">Compartir</button>
+          <button id="boton-menu" class="boton boton-claro boton-chico" type="button">Canciones</button>
+        </div>
+      </div>
+      <p class="chico" id="fin-aviso" role="status"></p>
+    </div>
+  </section>
+  <div id="cargando">Cargando…</div>
+</main>
+<script src="../../contenido.js"></script>
+<script src="../../juego/anuncios.js"></script>
+<script src="../comun/munecos/camila-uniforme.js"></script>
+<script src="../comun/munecos/camila-dulce.js"></script>
+<script src="../comun/munecos/camila-boda.js"></script>
+<script src="../comun/munecos/mateo-botas.js"></script>
+<script src="../comun/munecos/mateo.js"></script>
+<script src="../comun/munecos/mateo-boda.js"></script>
+<script src="../comun/munecos/fideo.js"></script>
+<script src="../comun/objetos.js"></script>
+<script src="../comun/sonido.js"></script>
+<script src="../comun/motor.js"></script>
+<script src="../comun/base.js"></script>
+<script src="logica.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>

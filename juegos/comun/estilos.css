@@ -1,0 +1,64 @@
+/* estilos.css — la misma marca de la página y del juego del glow-up: tinta gruesa, sombras duras, colores planos. */
+:root {
+  --tinta: #1c1410; --papel: #fff; --crema: #FFF3D1; --coral: #FF4B6E; --mango: #FFCE2E; --cielo: #5BC8F5; --uva: #7C5CFA; --menta: #2FB57E;
+  --display: 'Bagel Fat One', system-ui, sans-serif; --texto: 'Zen Maru Gothic', system-ui, sans-serif; --sombra: 4px 4px 0 var(--tinta);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: var(--texto); font-weight: 700; color: var(--tinta); background: var(--crema); -webkit-tap-highlight-color: transparent; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.02; margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 4px solid var(--uva); outline-offset: 3px; }
+
+.boton { display: inline-block; border: 3px solid var(--tinta); border-radius: 16px; background: var(--coral); color: var(--papel); font-family: var(--display); font-size: 1.35rem; line-height: 1.05; padding: 12px 20px; box-shadow: var(--sombra); text-decoration: none; text-align: center; transition: transform .08s, box-shadow .08s; }
+.boton:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--tinta); }
+.boton:disabled { opacity: .6; cursor: default; }
+.boton-grande { font-size: 1.9rem; padding: 15px 34px; }
+.boton-chico { font-size: 1.05rem; padding: 10px 14px; }
+.boton-mango { background: var(--mango); color: var(--tinta); }
+.boton-cielo { background: var(--cielo); color: var(--tinta); }
+.boton-uva { background: var(--uva); }
+.boton-menta { background: var(--menta); }
+.boton-claro { background: var(--papel); color: var(--tinta); }
+
+/* ───────── la página de un juego: el marco llena el teléfono y en computadora queda vertical ───────── */
+body.pagina-juego { overflow: hidden; overscroll-behavior: none; background: var(--uva) radial-gradient(circle, rgba(255,255,255,.16) 3px, transparent 4px) 0 0 / 34px 34px; }
+#marco { position: relative; height: 100vh; height: 100dvh; width: min(100vw, 62.5vh); width: min(100vw, 62.5dvh); margin: 0 auto; background: var(--crema); overflow: hidden; }
+#lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
+@media (min-aspect-ratio: 3/4) { #marco { border-left: 4px solid var(--tinta); border-right: 4px solid var(--tinta); } }
+.esquina { position: absolute; top: calc(10px + env(safe-area-inset-top)); right: 10px; display: flex; gap: 8px; z-index: 3; }
+.redondo { width: 46px; height: 46px; border: 3px solid var(--tinta); border-radius: 50%; background: var(--papel); box-shadow: 2px 2px 0 var(--tinta); font-size: 1.15rem; line-height: 1; padding: 0; display: grid; place-items: center; }
+body:not(.jugando) #boton-pausa { display: none; }
+
+.pantalla { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 14px; padding: 66px 18px 18px; text-align: center; overflow-y: auto; }
+.pantalla > * { flex-shrink: 0; }
+.pantalla-inicio { justify-content: space-between; padding-top: calc(16px + env(safe-area-inset-top)); }
+.velo { background: rgba(28, 20, 16, .55); }
+.tarjeta { width: min(100%, 420px); border: 4px solid var(--tinta); border-radius: 22px; background: var(--papel); box-shadow: 6px 6px 0 var(--tinta); padding: 20px 18px; display: flex; flex-direction: column; align-items: center; gap: 11px; }
+.titulo { font-size: clamp(2.3rem, 12vmin, 3.6rem); color: var(--papel); paint-order: stroke fill; -webkit-text-stroke: 9px var(--tinta); filter: drop-shadow(4px 4px 0 var(--tinta)); }
+.titulo em { font-style: normal; color: var(--mango); }
+.titulo-fin { font-size: 2rem; color: var(--coral); }
+.dicho { margin: 0; font-size: 1.05rem; line-height: 1.35; }
+.chico { margin: 0; font-size: .86rem; line-height: 1.35; }
+.puntos { font-family: var(--display); font-size: 3rem; line-height: 1; margin: 0; }
+.fila { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.columna { display: flex; flex-direction: column; gap: 10px; align-items: stretch; width: 100%; }
+.pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; text-align: left; font-size: 1rem; line-height: 1.3; }
+.pasos li { display: grid; grid-template-columns: 34px 1fr; gap: 8px; align-items: center; }
+.pasos li > :first-child { font-size: 1.45rem; text-align: center; }
+.opcion { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; width: 100%; border: 3px solid var(--tinta); border-radius: 16px; background: var(--cielo); box-shadow: var(--sombra); padding: 8px 14px; text-align: left; }
+.opcion:nth-child(5n+2) { background: #FF8FAB; } .opcion:nth-child(5n+3) { background: var(--mango); } .opcion:nth-child(5n+4) { background: #B8A6F0; } .opcion:nth-child(5n+5) { background: #63E6BE; }
+.opcion:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--tinta); }
+.opcion b { font-family: var(--display); font-weight: 400; font-size: 1.25rem; }
+.opcion small { font-size: .86rem; grid-column: 1; }
+.opcion .nota { grid-row: 1 / 3; grid-column: 2; font-size: 1.05rem; white-space: nowrap; }
+.opcion small:empty { display: none; }
+.opcion:disabled { background: #e6dfd2; color: #5b5148; cursor: default; }
+.pie { margin: 0; font-size: .84rem; }
+.pie a { display: inline-block; padding: 6px 4px; }
+.globo { background: var(--papel); border: 3px solid var(--tinta); border-radius: 16px; padding: 9px 14px; box-shadow: var(--sombra); }
+.capa-anuncio { position: fixed; inset: 0; z-index: 20; background: var(--tinta); color: var(--papel); display: grid; place-items: center; font-size: 1.4rem; }
+@media (orientation: landscape) and (max-height: 480px) { body.pagina-juego::after { content: 'Gira tu teléfono para jugar 📱'; position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: var(--uva); color: var(--papel); font-family: var(--display); font-size: 1.8rem; } }
+#cargando { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; background: var(--crema); font-family: var(--display); font-size: 1.6rem; }
