@@ -22,11 +22,12 @@ El repo `jeffrymesonm/lashistoriasdecamila` es **público**: no guardes ahí cla
    - Un registro **CNAME**, host `www`: `jeffrymesonm.github.io`.
    Cuando el dominio ya apunte ahí, en GitHub → Settings → Pages marca **Enforce HTTPS**.
 3. **Google Search Console.** Agrega el dominio y envía `https://lashistoriasdecamila.com/sitemap.xml`.
-4. **AdSense.** Solicítalo con el dominio ya funcionando. Cuando te aprueben:
-   - Pega la etiqueta que te dan en el `<head>` de `index.html`, `sobre.html`, `privacidad.html` y `terminos.html`, y en la plantilla de `portada/armar-historia.mjs` (así sale en todas las páginas de `historia/`).
-   - `capitulos/leer.html` déjalo para después de la aprobación: solo tiene dibujos, y Google pide páginas con texto. Cuando la pongas, pégala también en `capitulos/herramientas/lector-plantilla.html`.
-   - Guarda la línea de `ads.txt` que te dan en un archivo `ads.txt` en la carpeta del proyecto (al lado de `index.html`) y vuelve a armar `sitio/`: se copia solo.
-   - En AdSense, **Privacidad y mensajes**: crea el mensaje de consentimiento para Europa, el Reino Unido y Suiza. La política de privacidad ya dice que se va a pedir.
+4. **AdSense.** La cuenta es la misma de discovercabarete.com y discoversosua.com (`ca-pub-2685050044287241`). Ya está hecho:
+   - La etiqueta: `armar-sitio.mjs` la pone en el `<head>` de `index.html`, `sobre.html`, `privacidad.html`, `terminos.html` y todas las páginas de `historia/`. No la pegues en los originales: saldría dos veces, y `armar-sitio.mjs` se detiene con un aviso. Qué páginas la llevan lo dice `portada/anuncios.mjs`.
+   - `ads.txt`, en la carpeta del proyecto: se copia solo a `sitio/`.
+   - `capitulos/leer.html` no la lleva: solo tiene dibujos, y Google pide páginas con texto. Cuando AdSense apruebe la página, agrégalo en `portada/anuncios.mjs`.
+
+   Lo que falta, en AdSense: pedir la revisión de `lashistoriasdecamila.com` y, en **Privacidad y mensajes**, crear el mensaje de consentimiento para Europa, el Reino Unido y Suiza. La política de privacidad ya dice que se va a pedir.
 5. **Anuncios del juego.** Son un programa aparte (H5 Games Ads): los pasos están en `juego/LEEME.md`.
 
 ## Lo que ya está
@@ -42,4 +43,4 @@ El repo `jeffrymesonm/lashistoriasdecamila` es **público**: no guardes ahí cla
 
 - **Cobro de Ko-fi.** Los pagos llegan por PayPal. Antes de anunciarlo, haz una propina pequeña de prueba desde otra cuenta.
 - **Correo de contacto.** Hoy el contacto es solo por mensaje directo en Instagram. Si creas un correo para la página, agrégalo en `sobre.html` (Contacto), `privacidad.html` y `terminos.html` (Contacto).
-- **Anuncios y estadísticas.** Cuando llegue la etiqueta de AdSense, revisa `portada/estadisticas.js`: hoy niega todo lo de publicidad (`ad_storage` y las otras dos), y en Europa saldrían dos avisos, el de Google y el nuestro. Hay que unirlos.
+- **Anuncios y estadísticas.** La etiqueta de AdSense ya está. Cuando AdSense apruebe la página y el mensaje para Europa esté hecho, revisa `portada/estadisticas.js`: hoy niega todo lo de publicidad (`ad_storage` y las otras dos), y en Europa saldrían dos avisos, el de Google y el nuestro. Hay que unirlos.

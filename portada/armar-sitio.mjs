@@ -8,12 +8,14 @@
 //                                                           direcciones completas para las vistas previas de
 //                                                           WhatsApp/Facebook (og:image, og:url) y canonical.
 // Si existe ads.txt en la carpeta del proyecto (lo da AdSense), también se copia.
+// La etiqueta de AdSense la pone aquí en las páginas que dice portada/anuncios.mjs.
 // sitio/ se borra y se vuelve a hacer cada vez: no edites nada ahí, edita los originales.
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { armarHistoria } from "./armar-historia.mjs";
+import { ETIQUETA, LINEA_ADS_TXT, llevaAnuncios, ponerAnuncios } from "./anuncios.mjs";
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const destino = path.join(raiz, "sitio");
@@ -80,6 +82,11 @@ for (const rel of paginas) {
   if (!s.includes("portada/estadisticas.js")) throw new Error(`${rel}: no encontré </body> para poner las estadísticas`);
   fs.writeFileSync(f, s);
 }
+// Los anuncios, solo en las páginas con texto (portada/anuncios.mjs dice cuáles y por qué).
+for (const rel of paginas.filter(llevaAnuncios)) {
+  const f = path.join(destino, rel);
+  fs.writeFileSync(f, ponerAnuncios(fs.readFileSync(f, "utf8"), rel));
+}
 if (dominio) {
   for (const rel of paginas) {
     const f = path.join(destino, rel);
@@ -109,6 +116,12 @@ for (const rel of [...paginas, "404.html"]) {
     if (limpio && !existe(path.posix.join(path.posix.dirname(rel), limpio))) faltan.push(`${rel} → ${ref}`);
   }
 }
+for (const rel of [...paginas, "404.html"]) {
+  const s = fs.readFileSync(path.join(destino, rel), "utf8");
+  const veces = s.split(ETIQUETA).length - 1;
+  if (veces !== (llevaAnuncios(rel) ? 1 : 0) || (!veces && /adsbygoogle|google-adsense-account/.test(s))) faltan.push(`${rel}: la etiqueta de AdSense está ${veces} veces (mira portada/anuncios.mjs)`);
+}
+if (existe("ads.txt") && fs.readFileSync(path.join(destino, "ads.txt"), "utf8").trim() !== LINEA_ADS_TXT) faltan.push(`ads.txt no dice "${LINEA_ADS_TXT}"`);
 const caja = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(raiz, "contenido.js"), "utf8"), caja);
 const { videos, capitulos } = caja.window.CONTENIDO;
