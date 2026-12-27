@@ -134,7 +134,7 @@ function paginaCapitulo(c, t, { anterior, siguiente, boda, video }) {
       <p><b>Salen:</b> ${esc(t.salen)}.</p>
       <div class="acciones">
         <a class="boton boton-rosa" href="${enLector(c)}">Leer la historieta</a>${video ? `
-        <a class="boton" href="https://www.youtube.com/shorts/${video}" rel="noopener">Ver el video</a>` : ""}
+        <a class="boton" href="${video}" rel="noopener">Ver el video</a>` : ""}
       </div>
     </div>
   </div>
@@ -183,7 +183,9 @@ export function paginasDeHistoria(contenido, textos) {
   if (!con.length) return { paginas: [], sinTexto };
   const paginas = [{ ruta: "historia/index.html", html: paginaIndice(con, textos) }];
   con.forEach((c, i) => {
-    const video = c.especial ? undefined : idYoutube(contenido.videos.find((v) => v.dia === c.dia && v.tipo === "episodio")?.youtube);
+    const episodio = c.especial ? undefined : contenido.videos.find((v) => v.dia === c.dia && v.tipo === "episodio");
+    const id = idYoutube(episodio?.youtube);
+    const video = id && `https://www.youtube.com/${episodio.horizontal ? "watch?v=" : "shorts/"}${id}`;
     const vecinos = { anterior: con[i - 1], siguiente: con[i + 1], boda: contenido.marcador.boda, video };
     paginas.push({ ruta: `historia/capitulo-${c.num}.html`, html: paginaCapitulo(c, textos.get(c.num), vecinos) });
   });

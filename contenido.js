@@ -58,6 +58,8 @@ window.CONTENIDO = {
 
   // tipo: "episodio", "extra" (escena extra) o "especial" (video sin número de día). archivo = nombre del video en Series tiktok/Camila
   // (solo para hacer la miniatura; el video NO se sube a la página).
+  // Un video acostado lleva `horizontal: true` (el reproductor se pone ancho) y, para que su miniatura salga vertical, `segundo` y
+  // `recorte` (ancho:alto:x:y del pedazo, en proporción 9:16).
   videos: [
     { id: "ep00", dia: 0, tipo: "episodio", titulo: "Treinta días", archivo: "Camila_Ep0_30dias.mp4", youtube: "https://youtube.com/shorts/QraeCimVdAY", instagram: "" },
     { id: "ex01", dia: 0, tipo: "extra", titulo: "El columpio", archivo: "Camila_Extra1_Cepillo.mp4", youtube: "", instagram: "" },
@@ -116,5 +118,6 @@ window.CONTENIDO = {
     { id: "ex26", dia: 26, tipo: "extra", titulo: "Así se conocieron", archivo: "Camila_Extra26_AsiSeConocieron.mp4", youtube: "", instagram: "" },
     { id: "ex27", dia: 26, tipo: "extra", titulo: "Así le pidió matrimonio", archivo: "Camila_Extra27_LaPedida.mp4", youtube: "", instagram: "" },
     { id: "ep27", dia: 27, tipo: "episodio", titulo: "Malas energías… silenciadas", archivo: "Camila_Ep27_MalasEnergiasSilenciadas.mp4", youtube: "", instagram: "" },
+    { id: "ep30", dia: 30, tipo: "episodio", titulo: "La boda", archivo: "Camila_Ep30_LaBoda_YouTube.mp4", youtube: "https://youtu.be/DeeWoUfmVmQ", instagram: "", horizontal: true, segundo: 41.5, recorte: "506:900:450:60" },
   ],
 };

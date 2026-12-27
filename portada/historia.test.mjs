@@ -72,6 +72,12 @@ test("la votación dice las opciones y el resultado, también cuando hubo empate
   assert.ok(votacion(MUESTRA.replace("gano: Pelo", "gano: Empate, las dos cosas")).includes("Resultado: <b>Empate, las dos cosas</b>."));
 });
 
+test("el botón «Ver el video» abre los verticales como short y los horizontales como video normal", () => {
+  const con = (video) => paginasDeHistoria({ ...contenido, videos: [{ id: "x", dia: 0, tipo: "episodio", youtube: "https://youtu.be/abcdefghijk", ...video }] }, textosDe([1])).paginas[1].html;
+  assert.ok(con({}).includes('href="https://www.youtube.com/shorts/abcdefghijk"'));
+  assert.ok(con({ horizontal: true }).includes('href="https://www.youtube.com/watch?v=abcdefghijk"'));
+});
+
 test("una votación por comentarios no inventa opciones", () => {
   const md = MUESTRA.replace("opciones: Pelo / Piel", "opciones: comentarios");
   const html = paginasDeHistoria(contenido, new Map([[1, leerTexto(md, "capitulo-01.md")]])).paginas[1].html;

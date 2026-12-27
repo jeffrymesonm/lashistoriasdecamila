@@ -31,7 +31,7 @@ for (const v of videos) {
   if (!todas && fs.existsSync(destino)) continue;
   const fuente = path.join(carpetaVideos, v.archivo);
   if (!fs.existsSync(fuente)) { faltan.push(v.archivo); continue; }
-  ffmpeg(fuente, destino, "scale=360:-2", ["-ss", String(v.segundo ?? 0.6)]);
+  ffmpeg(fuente, destino, v.recorte ? `crop=${v.recorte},scale=360:640` : "scale=360:-2", ["-ss", String(v.segundo ?? 0.6)]);
   hechas++;
 }
 for (const c of capitulos) {

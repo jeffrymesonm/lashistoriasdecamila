@@ -94,6 +94,7 @@
       allowfullscreen: true,
       referrerpolicy: "strict-origin-when-cross-origin",
     }));
+    reproductor.classList.toggle("horizontal", Boolean(v.horizontal));
     reproductor.showModal();
   };
   const cerrarVideo = () => reproductor.close();
@@ -115,7 +116,7 @@
     if (yt && location.protocol !== "file:") return el("button", { class: "video", type: "button", onclick: () => abrirVideo(v, yt) }, foto, titulo);
     if (yt) {
       foto.append(el("span", { class: "donde" }, "Ver en YouTube"));
-      return el("a", { class: "video", href: `https://www.youtube.com/shorts/${yt}`, target: "_blank", rel: "noopener" }, foto, titulo,
+      return el("a", { class: "video", href: `https://www.youtube.com/${v.horizontal ? "watch?v=" : "shorts/"}${yt}`, target: "_blank", rel: "noopener" }, foto, titulo,
         el("span", { class: "visualmente-oculto" }, " (se abre YouTube)"));
     }
     const destino = v.instagram || instagram?.url;
