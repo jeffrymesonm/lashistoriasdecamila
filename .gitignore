@@ -22,5 +22,3 @@ node_modules/
 /capitulos/camila-cap*/paginas/*
 !/capitulos/camila-cap*/paginas/*.jpg
 
-# Sin publicar todavía: quita esta línea cuando el capítulo 20 esté terminado
-/capitulos/camila-cap20/

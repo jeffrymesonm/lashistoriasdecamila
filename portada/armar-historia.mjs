@@ -6,12 +6,15 @@
 //   ## Un subtítulo
 //   Un párrafo por bloque, separados con una línea en blanco.
 //   ![Qué se ve en la viñeta](9)      ← la página 9 de ese capítulo
-// `gano` se deja fuera mientras el resultado se cuente en un capítulo sin publicar.
+// `opciones: comentarios` es para las votaciones abiertas, sin tarjetas: ganó el comentario con más me gusta.
+// `gano` se deja fuera mientras el resultado se cuente en un capítulo sin publicar; `gano: pendiente` si todavía no se sabe.
+// Un especial (en contenido.js lleva `especial: "Especial de Navidad: 24 de diciembre"` en vez de `dia`) puede ir sin pregunta ni opciones;
+// un capítulo del día sin votación lleva `sinVotacion: true` en contenido.js.
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 
-const OBLIGATORIOS = ["resumen", "salen", "pregunta", "opciones"];
+const OBLIGATORIOS = ["resumen", "salen"];
 
 export function leerContenido(raiz) {
   const caja = { window: {} };
@@ -27,13 +30,15 @@ export function leerTexto(md, archivo) {
     return [m[1], m[2].trim()];
   }));
   for (const k of OBLIGATORIOS) if (!datos[k]) throw new Error(`${archivo}: falta «${k}» al comienzo`);
+  if (datos.pregunta && !datos.opciones) throw new Error(`${archivo}: hay pregunta pero falta «opciones» al comienzo`);
+  if (datos.opciones && !datos.pregunta) throw new Error(`${archivo}: hay opciones pero falta «pregunta» al comienzo`);
   const bloques = resto.map((b) => {
     const vineta = b.match(/^!\[([^\]]+)\]\((\d+)\)$/);
     if (vineta) return { tipo: "vineta", alt: vineta[1], pagina: Number(vineta[2]) };
     if (b.startsWith("## ")) return { tipo: "subtitulo", texto: b.slice(3) };
     return { tipo: "parrafo", texto: b.replace(/\n/g, " ") };
   });
-  return { ...datos, opciones: datos.opciones.split(" / "), bloques };
+  return { ...datos, opciones: !datos.opciones || datos.opciones === "comentarios" ? [] : datos.opciones.split(" / "), bloques };
 }
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -103,6 +108,7 @@ const miniatura = (c) => `../portada/miniaturas/${c.carpeta}.jpg`;
 const enLector = (c, p = 1) => `../capitulos/leer.html#${c.carpeta}/${p}`;
 
 function paginaCapitulo(c, t, { anterior, siguiente, boda, video }) {
+  if (!c.especial && !c.sinVotacion && !t.pregunta) throw new Error(`capítulo ${c.num}: falta la votación (pregunta y opciones)`);
   const bloque = (b) => {
     if (b.tipo === "subtitulo") return `  <h2>${esc(b.texto)}</h2>`;
     if (b.tipo === "parrafo") return `  <p>${esc(b.texto)}</p>`;
@@ -110,7 +116,10 @@ function paginaCapitulo(c, t, { anterior, siguiente, boda, video }) {
     const jpg = `../capitulos/${c.carpeta}/paginas/pag-${String(b.pagina).padStart(2, "0")}.jpg`;
     return `  <a class="vineta" href="${enLector(c, b.pagina)}"><img src="${jpg}" alt="${esc(b.alt)}" width="1080" height="1350" loading="lazy"></a>`;
   };
-  const resultado = t.gano ? `Resultado: <b>${esc(t.gano)}</b>.` : `El resultado se cuenta en el capítulo ${c.num + 1}.`;
+  const resultado = t.gano === "pendiente" ? "Todavía no hay resultado." : t.gano ? `Resultado: <b>${esc(t.gano)}</b>.` : `El resultado se cuenta en el capítulo ${c.num + 1}.`;
+  const comoVotaron = t.opciones.length
+    ? `eligió en Instagram entre ${t.opciones.map((o) => `«${esc(o)}»`).join(" y ")}`
+    : "respondió en los comentarios de Instagram y ganó el que tuvo más me gusta";
   const vecino = (v, clase, rotulo) => (v ? `<a class="boton ${clase}" href="capitulo-${v.num}.html">${rotulo} ${v.num}: ${esc(v.titulo)}</a>` : "");
   return pagina({
     titulo: `Capítulo ${c.num}: ${c.titulo}`,
@@ -120,7 +129,7 @@ function paginaCapitulo(c, t, { anterior, siguiente, boda, video }) {
     <a href="${enLector(c)}"><img src="${miniatura(c)}" alt="Portada del capítulo ${c.num}, ${esc(c.titulo)}" width="432" height="540"></a>
     <div>
       <h1>Capítulo ${c.num}: ${esc(c.titulo)}</h1>
-      <p class="fecha">Día ${c.dia} de la cuenta regresiva. ${faltan(boda - c.dia)} para la boda.</p>
+      <p class="fecha">${c.especial ? `${esc(c.especial)}.` : `Día ${c.dia} de la cuenta regresiva. ${c.dia === boda ? "¡Hoy es la boda!" : `${faltan(boda - c.dia)} para la boda.`}`}</p>
       <p>${esc(t.resumen)}</p>
       <p><b>Salen:</b> ${esc(t.salen)}.</p>
       <div class="acciones">
@@ -132,25 +141,26 @@ function paginaCapitulo(c, t, { anterior, siguiente, boda, video }) {
 
 ${t.bloques.map(bloque).join("\n")}
 
-  <section class="en-corto">
+${t.pregunta ? `  <section class="en-corto">
     <h2>La votación: ${esc(t.pregunta)}</h2>
-    <p>Al final del capítulo, el público eligió en Instagram entre ${t.opciones.map((o) => `«${esc(o)}»`).join(" y ")}. ${resultado}</p>
+    <p>Al final del capítulo, el público ${comoVotaron}. ${resultado}</p>
   </section>
 
-  <nav class="acciones" aria-label="Más capítulos">
+` : ""}  <nav class="acciones" aria-label="Más capítulos">
     ${[vecino(anterior, "", "← Capítulo"), vecino(siguiente, "boton-menta", "Capítulo"), '<a class="boton" href="index.html">Todos los capítulos</a>'].filter(Boolean).join("\n    ")}
   </nav>`,
   });
 }
 
 function paginaIndice(capitulos, textos) {
+  const conDia = capitulos.filter((c) => !c.especial);
   return pagina({
     titulo: "La historia en texto",
     descripcion: "La historia de Camila contada en texto, capítulo por capítulo: qué pasó cada día de la cuenta regresiva y qué eligió el público en cada votación.",
     imagen: miniatura(capitulos[0]),
     enIndice: true,
     cuerpo: `  <h1>La historia en texto</h1>
-  <p class="fecha">${capitulos.length} capítulos, desde el día ${capitulos[0].dia} hasta el día ${capitulos.at(-1).dia}.</p>
+  <p class="fecha">${capitulos.length} capítulos, desde el día ${conDia[0].dia} hasta el día ${conDia.at(-1).dia}${conDia.length < capitulos.length ? " y los especiales" : ""}.</p>
   <p>Aquí está la historieta de Camila contada con palabras, para ponerte al día sin pasar todas las páginas, para recordar en qué te quedaste o para seguirla con un lector de pantalla. Cada capítulo es un día de la cuenta regresiva para la boda de Daniela y termina con una votación: el público de Instagram elige y el siguiente capítulo cumple.</p>
   <p>Ojo: aquí se cuenta todo lo que pasa. Si prefieres descubrirlo con los dibujos, empieza por <a href="../capitulos/leer.html">la historieta</a>.</p>
 
@@ -173,7 +183,7 @@ export function paginasDeHistoria(contenido, textos) {
   if (!con.length) return { paginas: [], sinTexto };
   const paginas = [{ ruta: "historia/index.html", html: paginaIndice(con, textos) }];
   con.forEach((c, i) => {
-    const video = idYoutube(contenido.videos.find((v) => v.dia === c.dia && v.tipo === "episodio")?.youtube);
+    const video = c.especial ? undefined : idYoutube(contenido.videos.find((v) => v.dia === c.dia && v.tipo === "episodio")?.youtube);
     const vecinos = { anterior: con[i - 1], siguiente: con[i + 1], boda: contenido.marcador.boda, video };
     paginas.push({ ruta: `historia/capitulo-${c.num}.html`, html: paginaCapitulo(c, textos.get(c.num), vecinos) });
   });

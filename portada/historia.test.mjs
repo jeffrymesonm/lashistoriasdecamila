@@ -72,6 +72,13 @@ test("la votación dice las opciones y el resultado, también cuando hubo empate
   assert.ok(votacion(MUESTRA.replace("gano: Pelo", "gano: Empate, las dos cosas")).includes("Resultado: <b>Empate, las dos cosas</b>."));
 });
 
+test("una votación por comentarios no inventa opciones", () => {
+  const md = MUESTRA.replace("opciones: Pelo / Piel", "opciones: comentarios");
+  const html = paginasDeHistoria(contenido, new Map([[1, leerTexto(md, "capitulo-01.md")]])).paginas[1].html;
+  assert.ok(html.includes("el público respondió en los comentarios de Instagram y ganó el que tuvo más me gusta. Resultado: <b>Pelo</b>."));
+  assert.ok(!html.includes("«comentarios»"));
+});
+
 test("en la portada, los capítulos van antes que el resumen", () => {
   const html = leer("index.html");
   assert.ok(html.indexOf('id="listaCaps"') < html.indexOf('class="hasta-ahora"'));
@@ -81,6 +88,34 @@ test("el último capítulo no cuenta el resultado de la votación", () => {
   const t = new Map([[1, leerTexto(MUESTRA.replace("gano: Pelo\n", ""), "capitulo-01.md")]]);
   const html = paginasDeHistoria(contenido, t).paginas[1].html;
   assert.ok(html.includes("El resultado se cuenta en el capítulo 2."));
+});
+
+test("un especial no lleva día ni, si no tuvo, votación; un capítulo normal sí la necesita", () => {
+  const sinVoto = MUESTRA.replace(/^(pregunta|opciones|gano):.*\n/gm, "");
+  const conEspecial = { ...contenido, capitulos: [contenido.capitulos[0], { num: 2, especial: "Especial de Navidad: 24 de diciembre", titulo: "Fideos con salsa", carpeta: "camila-cap32", paginas: 5 }] };
+  const t = new Map([[1, leerTexto(MUESTRA, "capitulo-01.md")], [2, leerTexto(sinVoto, "capitulo-02.md")]]);
+  const { paginas } = paginasDeHistoria(conEspecial, t);
+  const html = paginas.find((p) => p.ruta === "historia/capitulo-2.html").html;
+  assert.ok(html.includes('<p class="fecha">Especial de Navidad: 24 de diciembre.</p>'));
+  assert.ok(!html.includes("La votación") && !html.includes("undefined"));
+  assert.ok(paginas[0].html.includes("2 capítulos, desde el día 0 hasta el día 0 y los especiales."));
+  assert.throws(() => paginasDeHistoria(contenido, new Map([[1, leerTexto(sinVoto, "capitulo-01.md")]])), /capítulo 1.*votación/);
+  assert.throws(() => leerTexto(MUESTRA.replace(/^opciones:.*\n/m, ""), "capitulo-07.md"), /capitulo-07\.md.*opciones/);
+});
+
+test("un capítulo marcado con sinVotacion lleva su día y ninguna votación", () => {
+  const sinVoto = leerTexto(MUESTRA.replace(/^(pregunta|opciones|gano):.*\n/gm, ""), "capitulo-01.md");
+  const marcado = { ...contenido, capitulos: [{ ...contenido.capitulos[0], sinVotacion: true }] };
+  const html = paginasDeHistoria(marcado, new Map([[1, sinVoto]])).paginas[1].html;
+  assert.ok(html.includes("Día 0 de la cuenta regresiva."));
+  assert.ok(!html.includes("La votación") && !html.includes("undefined"));
+});
+
+test("una votación sin resultado todavía no promete que lo cuenta otro capítulo", () => {
+  const t = new Map([[1, leerTexto(MUESTRA.replace("gano: Pelo", "gano: pendiente"), "capitulo-01.md")]]);
+  const html = paginasDeHistoria(contenido, t).paginas[1].html;
+  assert.ok(html.includes("Todavía no hay resultado."));
+  assert.ok(!html.includes("pendiente") && !html.includes("se cuenta en el capítulo"));
 });
 
 const carpeta = fs.mkdtempSync(path.join(os.tmpdir(), "historia-"));

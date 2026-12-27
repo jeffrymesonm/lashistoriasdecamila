@@ -8,7 +8,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
-const caps = fs.readdirSync(".").filter((d) => /^camila-cap\d+$/.test(d) && fs.existsSync(path.join(d, "paginas"))).sort();
+// Un capítulo con un archivo SIN_REVISAR en su carpeta todavía no sale en el lector.
+const caps = fs.readdirSync(".").filter((d) => /^camila-cap\d+$/.test(d) && fs.existsSync(path.join(d, "paginas")) && !fs.existsSync(path.join(d, "SIN_REVISAR"))).sort();
 
 const titulo = (d) => {
   const h = fs.existsSync(path.join(d, "capitulo.html")) ? fs.readFileSync(path.join(d, "capitulo.html"), "utf8") : "";

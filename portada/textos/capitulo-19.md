@@ -2,6 +2,7 @@ resumen: Camila pide el mismo peinado que presumió Valeria y le queda tan igual
 salen: Camila, el pajarito, la señora del hilo, Valeria, Daniela y Mateo
 pregunta: ¿con cuál peinado va a la despedida?
 opciones: Ondas sueltas / Un moño alto
+gano: Ondas sueltas
 
 ## «Superen esto»
 

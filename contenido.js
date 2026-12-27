@@ -18,6 +18,7 @@ window.CONTENIDO = {
   ],
 
   // num = número del capítulo; dia = el día de la serie que cuenta.
+  // Un especial lleva `especial` en vez de `dia`; un capítulo sin votación al final, `sinVotacion: true`.
   capitulos: [
     { num: 1, dia: 0, titulo: "Treinta días", carpeta: "camila-cap01", paginas: 18 },
     { num: 2, dia: 1, titulo: "El pelo", carpeta: "camila-cap02", paginas: 19 },
@@ -38,6 +39,20 @@ window.CONTENIDO = {
     { num: 17, dia: 16, titulo: "El chat equivocado", carpeta: "camila-cap17", paginas: 24 },
     { num: 18, dia: 17, titulo: "Yo maquillo a todas", carpeta: "camila-cap18", paginas: 30 },
     { num: 19, dia: 18, titulo: "Igualita a Valeria", carpeta: "camila-cap19", paginas: 27 },
+    { num: 20, dia: 19, titulo: "¿Te conozco?", carpeta: "camila-cap20", paginas: 23 },
+    { num: 21, dia: 20, titulo: "Cero pisotones", carpeta: "camila-cap21", paginas: 20 },
+    { num: 22, dia: 21, titulo: "Fideo, el espía", carpeta: "camila-cap22", paginas: 27 },
+    { num: 23, dia: 22, titulo: "Te mentí", carpeta: "camila-cap23", paginas: 46 },
+    { num: 24, dia: 23, titulo: "La foto de novios", carpeta: "camila-cap24", paginas: 25 },
+    { num: 25, dia: 24, titulo: "¿Quieres ser mi dama de honor?", carpeta: "camila-cap25", paginas: 33 },
+    { num: 26, dia: 25, titulo: "Lista para la boda", carpeta: "camila-cap26", paginas: 37 },
+    { num: 27, dia: 26, titulo: "Esta sí soy yo", carpeta: "camila-cap27", paginas: 42 },
+    { num: 28, dia: 27, titulo: "Malas energías… silenciadas", carpeta: "camila-cap28", paginas: 29 },
+    { num: 29, dia: 28, titulo: "¿Amigas?", carpeta: "camila-cap29", paginas: 32 },
+    { num: 30, dia: 29, titulo: "No estás invitada", carpeta: "camila-cap30", paginas: 34, sinVotacion: true },
+    { num: 31, dia: 30, titulo: "La boda", carpeta: "camila-cap31", paginas: 60 },
+    { num: 32, especial: "Especial de Navidad: 24 de diciembre, dos días después de la boda", titulo: "Fideos con salsa", carpeta: "camila-cap32", paginas: 51 },
+    { num: 33, especial: "Especial de Año Nuevo: 31 de diciembre", titulo: "Se te cayó la uva", carpeta: "camila-cap33", paginas: 52 },
   ],
 
   // tipo: "episodio", "extra" (escena extra) o "especial" (video sin número de día). archivo = nombre del video en Series tiktok/Camila
