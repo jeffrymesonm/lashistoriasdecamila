@@ -32,10 +32,12 @@
   const instagram = C.redes.find((r) => r.red === "instagram" && r.url);
 
   // ---------- Marcador de la portada ----------
-  const { dia, glowup, boda } = C.marcador;
+  const { dia, glowup, boda, nuevaHistoria } = C.marcador;
   const faltan = Math.max(0, boda - dia);
-  $("titulo").textContent = faltan === 0 ? "¡Hoy es la boda!" : `${faltan === 1 ? "Falta" : "Faltan"} ${dias(faltan)} para la boda.`;
-  $("diasFaltan").parentElement.innerHTML = faltan === 0 ? "¡Hoy es la boda!" : `Boda en <b>${faltan}</b> ${faltan === 1 ? "día" : "días"}`;
+  $("titulo").textContent = faltan === 0 ? "¡Ya no falta nada!" : `${faltan === 1 ? "Falta" : "Faltan"} ${dias(faltan)} para la boda.`;
+  $("diasFaltan").parentElement.replaceChildren(...(faltan > 0
+    ? ["Boda en ", el("b", {}, String(faltan)), faltan === 1 ? " día" : " días"]
+    : nuevaHistoria ? ["Nueva historia el ", el("b", {}, nuevaHistoria)] : ["¡Daniela ya se casó!"]));
   $("numGlow").textContent = `${glowup} %`;
   $("pieAhora").textContent = `Día ${dia}`;
 

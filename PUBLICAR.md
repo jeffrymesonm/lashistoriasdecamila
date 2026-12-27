@@ -36,7 +36,7 @@ El repo `jeffrymesonm/lashistoriasdecamila` es **público**: no guardes ahí cla
 - La historia en texto: una página por capítulo (`https://lashistoriasdecamila.com/historia/`), enlazada desde la portada, el lector y los pies de página. Los textos se editan en `portada/textos/`; `historia/` se hace sola. Google pide texto suficiente para aprobar AdSense, y la historieta sola son imágenes. Pruebas: `node --test portada/historia.test.mjs`.
 - Política de privacidad (`privacidad.html`), términos de uso (`terminos.html`) y página sobre la serie con contacto (`sobre.html#contacto`), enlazadas desde el pie de la página principal, el lector y el inicio del juego.
 - Propinas por Ko-fi (https://ko-fi.com/lashistoriasdecamila): sección «Invítale unos fideos a Camila» con el panel de Ko-fi y botón «Apoyar» en la página principal, aviso en la última página de la historieta y enlaces en `sobre.html` y `terminos.html`. Si cambias el usuario de Ko-fi, busca `ko-fi.com/` en esos archivos, en `links/index.html`, en `capitulos/leer.html` y en `capitulos/herramientas/lector-plantilla.html`.
-- Página para la bio: `https://lashistoriasdecamila.com/links` (`links/index.html`), con YouTube, Instagram, TikTok y Ko-fi.
+- Página para la bio: `https://lashistoriasdecamila.com/links` (`links/index.html`), con la historieta, los juegos, YouTube, Instagram, TikTok y Ko-fi.
 - Estadísticas con Google Analytics (`G-C6GHGLR0CD`), solo para quien acepta el aviso: `portada/estadisticas.js`. `armar-sitio.mjs` lo agrega a todas las páginas; si cambias lo que recoge, cambia también «Estadísticas» en `privacidad.html` y su fecha.
 - `robots.txt`, `404.html`, ícono para el celular y datos para la vista previa al compartir.
 

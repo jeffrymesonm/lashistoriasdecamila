@@ -5,10 +5,11 @@
 //   · Un video → una línea en `videos`. Pega el link de YouTube en `youtube` (se ve dentro de la página)
 //     o el del reel en `instagram` (abre Instagram). Si no tiene ninguno, la tarjeta manda al perfil.
 //   · Después: node portada/armar-miniaturas.mjs   (hace las miniaturas nuevas que falten).
-// `marcador` es lo que dice el último episodio publicado (día y glow-up).
+// `marcador` es lo que dice el último episodio publicado (día y glow-up). Cuando `dia` llega a `boda`, la portada dice que ya no
+// falta nada; `nuevaHistoria` es la fecha que anuncia entonces (con "" solo dice que Daniela ya se casó).
 
 window.CONTENIDO = {
-  marcador: { dia: 27, glowup: 98, boda: 30 },
+  marcador: { dia: 30, glowup: 100, boda: 30, nuevaHistoria: "2 de enero" },
 
   // Si cambias un enlace aquí, cámbialo también en links/index.html (la página para la bio).
   redes: [

@@ -275,6 +275,8 @@ img { display: block; max-width: 100%; height: auto; }
 .red-youtube { background: #ff4b4b; }
 .red-tiktok { background: var(--tinta); color: var(--papel); }
 .red-kofi { background: var(--fideo); }
+.red-historieta { background: var(--pollito); }
+.red-juegos { background: var(--menta); }
 
 /* ---------- /links: la página para la bio ---------- */
 .links {
